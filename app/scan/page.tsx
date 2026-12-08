@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import ScanUpload from "@/components/ScanUpload";
 
 export const metadata: Metadata = { title: "scan · Parts Drawer" };
 
@@ -37,20 +38,7 @@ export default function ScanPage() {
         </ul>
       </section>
 
-      <div className="flex flex-col gap-3">
-        <div className="relative w-fit">
-          <input id="photo" type="file" accept="image/*" className="peer sr-only" />
-          <label
-            htmlFor="photo"
-            className="inline-flex min-h-11 cursor-pointer items-center bg-[#111] px-5 py-3 text-lg text-white hover:bg-[var(--accent)] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-[3px] peer-focus-visible:outline-[#111]"
-          >
-            choose a photo
-          </label>
-        </div>
-        <p className="text-base text-[var(--muted)]">
-          next: the photo goes to an ai model that suggests the module name.
-        </p>
-      </div>
+      <ScanUpload />
     </div>
   );
 }
