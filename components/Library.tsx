@@ -53,7 +53,7 @@ export default function Library({ modules }: { modules: Module[] }) {
     <div className="flex flex-col gap-10">
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div>
-          <h1 className="text-[40px] font-light leading-tight sm:text-[48px]">my modules</h1>
+          <h1 className="text-[40px] font-light leading-tight sm:text-[48px]">my drawer</h1>
           <p className="text-[var(--muted)]">
             {modules.length} modules · {topics.length} categories
           </p>
