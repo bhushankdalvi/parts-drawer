@@ -1,0 +1,76 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import CompareImage from "@/components/CompareImage";
+import { categoryLabel, getModule, modules } from "@/data/modules";
+
+type Props = { params: Promise<{ id: string }> };
+
+export function generateStaticParams() {
+  return modules.map((m) => ({ id: m.id }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { id } = await params;
+  const m = getModule(id);
+  return { title: m ? `${m.name} · Parts Drawer` : "Not found · Parts Drawer" };
+}
+
+export default async function ModulePage({ params }: Props) {
+  const { id } = await params;
+  const m = getModule(id);
+  if (!m) notFound();
+
+  return (
+    <div className="flex flex-col gap-8">
+      <Link href="/" className="inline-flex min-h-11 items-center text-xl hover:text-[var(--accent)]">
+        ← library
+      </Link>
+
+      <div className="flex flex-wrap gap-10">
+        <div className="min-w-0 flex-[1_1_380px]">
+          <CompareImage id={m.id} alt={`${m.name}, photo`} />
+        </div>
+
+        <article className="flex min-w-0 flex-[1_1_380px] flex-col gap-6">
+          <div>
+            <h1 className="text-[36px] font-light leading-tight sm:text-[44px]">{m.name}</h1>
+            <p className="mt-2 text-lg text-[var(--muted)]">
+              {categoryLabel(m.category)} · qty {m.qty} · {m.location ?? "location not set"}
+            </p>
+          </div>
+
+          <p
+            className={
+              "w-fit px-3 py-1 text-base " +
+              (m.confidence === "high" ? "bg-[var(--tile)]" : "bg-[#111] text-white")
+            }
+          >
+            {m.confidence === "high"
+              ? "identified from printed markings"
+              : "best guess, please check"}
+          </p>
+
+          <p className="text-xl leading-relaxed">{m.summary}</p>
+
+          <section className="border-t border-[#dddddd] pt-6">
+            <h2 className="text-[22px] font-normal">good to know</h2>
+            <ul className="mt-3 flex flex-col gap-2 text-lg leading-relaxed">
+              {m.facts.map((f) => (
+                <li key={f} className="flex gap-3">
+                  <span aria-hidden="true">–</span>
+                  <span>{f}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section className="border-t border-[#dddddd] pt-6">
+            <h2 className="text-[22px] font-normal">how it was identified</h2>
+            <p className="mt-2 text-lg leading-relaxed text-[var(--muted)]">{m.seenOn}</p>
+          </section>
+        </article>
+      </div>
+    </div>
+  );
+}
