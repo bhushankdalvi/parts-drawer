@@ -38,3 +38,76 @@ a {
   accent-color: #111111;
   cursor: pointer;
 }
+
+/* Style lab: css-only looks over a photo (see app/styles/page.tsx) */
+.effect {
+  position: relative;
+  overflow: hidden;
+  background: var(--tile);
+}
+.effect img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* dither: 1-bit dots, like an old datasheet print */
+.effect-dither img {
+  filter: grayscale(1) contrast(2.6) brightness(1.1);
+}
+.effect-dither::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(#000 1px, transparent 1.1px);
+  background-size: 3px 3px;
+  mix-blend-mode: soft-light;
+  opacity: 0.55;
+}
+
+/* halftone: print dots */
+.effect-halftone img {
+  filter: grayscale(1) contrast(1.8) brightness(1.15);
+}
+.effect-halftone::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(#000 34%, transparent 35%);
+  background-size: 6px 6px;
+  mix-blend-mode: multiply;
+  opacity: 0.45;
+}
+
+/* duotone: the accent color instead of grey */
+.effect-duotone {
+  background: #c2410c;
+}
+.effect-duotone img {
+  filter: grayscale(1) contrast(1.15);
+  mix-blend-mode: multiply;
+}
+
+/* thermal camera */
+.effect-thermal img {
+  filter: grayscale(1) contrast(1.6);
+}
+.effect-thermal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, #001fbf, #00d4ff, #00ff66, #ffe500, #ff2d00);
+  mix-blend-mode: color;
+}
+
+/* blueprint: white drawing on blue */
+.effect-blueprint {
+  background: #1e3a8a;
+}
+.effect-blueprint img {
+  filter: grayscale(1) invert(1) contrast(1.3);
+  mix-blend-mode: screen;
+}
