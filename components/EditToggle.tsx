@@ -13,7 +13,7 @@ export default function EditToggle() {
       aria-pressed={edit}
       aria-label="edit the library"
       className={
-        "ml-auto flex min-h-11 min-w-11 items-center justify-center " +
+        "flex min-h-11 min-w-11 items-center justify-center " +
         (edit ? "bg-[#111] text-white" : "hover:text-[var(--accent)]")
       }
     >

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import CompareImage from "@/components/CompareImage";
+import ModuleImage from "@/components/ModuleImage";
 import { categoryLabel } from "@/data/modules";
 import { getModule } from "@/lib/modules";
 
@@ -35,7 +35,9 @@ async function ModuleDetail({ params }: Props) {
 
       <div className="flex flex-wrap gap-10">
         <div className="min-w-0 flex-[1_1_380px]">
-          <CompareImage id={m.id} src={m.imageUrl} alt={`${m.name}, photo`} />
+          <div className="relative aspect-square overflow-hidden rounded-[4px] bg-[var(--tile)]">
+            <ModuleImage id={m.id} src={m.imageUrl} alt={`${m.name}, photo`} mix={0} />
+          </div>
         </div>
 
         <article className="flex min-w-0 flex-[1_1_380px] flex-col gap-6">

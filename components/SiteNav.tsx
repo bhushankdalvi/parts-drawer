@@ -1,5 +1,4 @@
 import Link from "next/link";
-import EditToggle from "./EditToggle";
 
 // Projects is designed but not built yet, so it is shown as "soon"
 // instead of a link that goes nowhere.
@@ -15,7 +14,7 @@ export default function SiteNav() {
           <br />
           drawer
         </Link>
-        <Link href="/" className="min-h-11 hover:text-[var(--accent)]">
+        <Link href="/library" className="min-h-11 hover:text-[var(--accent)]">
           library
         </Link>
         <Link href="/scan" className="min-h-11 hover:text-[var(--accent)]">
@@ -24,7 +23,6 @@ export default function SiteNav() {
         <span className="min-h-11 text-[#767676]">
           projects <span className="align-middle text-sm">soon</span>
         </span>
-        <EditToggle />
       </nav>
     </header>
   );
