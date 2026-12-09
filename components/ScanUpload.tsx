@@ -85,11 +85,14 @@ export default function ScanUpload() {
     setSaving(true);
     setError(null);
     try {
-      const res = await fetch("/api/modules", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(kept),
-      });
+      const form = new FormData();
+      if (file) form.append("photo", file);
+      form.append("name", kept.name);
+      form.append("category", kept.category);
+      form.append("confidence", kept.confidence ?? "");
+      form.append("summary", kept.summary ?? "");
+      // no Content-Type header: the browser adds the multipart boundary itself
+      const res = await fetch("/api/modules", { method: "POST", body: form });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? "the server said no");
       setSavedId(data.id);

@@ -10,6 +10,7 @@ import { useState } from "react";
 
 type Props = {
   id: string;
+  src?: string; // photo URL; defaults to the file in public/modules/
   alt: string;
   mix: number;
   delay?: number; // ms, used to stagger the wipe across cards
@@ -19,17 +20,19 @@ type Props = {
 
 export default function ModuleImage({
   id,
+  src,
   alt,
   mix,
   delay = 0,
   animate = true,
   divider = false,
 }: Props) {
-  // A module saved from a scan has no image files yet - show a placeholder
-  // instead of the browser's broken-image icon.
-  const [broken, setBroken] = useState(false);
+  // A saved module may have no photo file yet - show a quiet placeholder
+  // instead of the browser's broken-image icon. Same for the pixel layer.
+  const [photoBroken, setPhotoBroken] = useState(false);
+  const [pixelBroken, setPixelBroken] = useState(false);
 
-  if (broken) {
+  if (photoBroken) {
     return (
       <div className="absolute inset-0 flex items-center justify-center bg-[var(--tile)] p-6 text-center text-lg text-[var(--muted)]">
         no photo yet
@@ -41,29 +44,32 @@ export default function ModuleImage({
     <div className="absolute inset-0">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src={`/modules/${id}.jpg`}
+        src={src ?? `/modules/${id}.jpg`}
         alt={alt}
         loading="lazy"
-        onError={() => setBroken(true)}
+        onError={() => setPhotoBroken(true)}
         className="absolute inset-0 h-full w-full object-cover"
       />
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={`/modules/${id}-pixel.png`}
-        alt=""
-        aria-hidden="true"
-        loading="lazy"
-        className={
-          "absolute inset-0 h-full w-full object-cover [image-rendering:pixelated] " +
-          (animate
-            ? "transition-[clip-path] duration-700 ease-in-out motion-reduce:transition-none"
-            : "")
-        }
-        style={{
-          clipPath: `inset(0 ${100 - mix}% 0 0)`,
-          transitionDelay: animate ? `${delay}ms` : undefined,
-        }}
-      />
+      {!pixelBroken && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={`/modules/${id}-pixel.png`}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          onError={() => setPixelBroken(true)}
+          className={
+            "absolute inset-0 h-full w-full object-cover [image-rendering:pixelated] " +
+            (animate
+              ? "transition-[clip-path] duration-700 ease-in-out motion-reduce:transition-none"
+              : "")
+          }
+          style={{
+            clipPath: `inset(0 ${100 - mix}% 0 0)`,
+            transitionDelay: animate ? `${delay}ms` : undefined,
+          }}
+        />
+      )}
       {divider && mix > 0 && mix < 100 && (
         <div
           aria-hidden="true"

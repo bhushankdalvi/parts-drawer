@@ -35,7 +35,7 @@ async function ModuleDetail({ params }: Props) {
 
       <div className="flex flex-wrap gap-10">
         <div className="min-w-0 flex-[1_1_380px]">
-          <CompareImage id={m.id} alt={`${m.name}, photo`} />
+          <CompareImage id={m.id} src={m.imageUrl} alt={`${m.name}, photo`} />
         </div>
 
         <article className="flex min-w-0 flex-[1_1_380px] flex-col gap-6">

@@ -134,7 +134,7 @@ export default function Library({ modules }: { modules: Module[] }) {
               <li key={m.id}>
                 <Link href={`/modules/${m.id}`} className="group block">
                   <div className="relative aspect-square overflow-hidden bg-[var(--tile)]">
-                    <ModuleImage id={m.id} alt={m.name} mix={pixel ? 100 : 0} delay={i * 50} />
+                    <ModuleImage id={m.id} src={m.imageUrl} alt={m.name} mix={pixel ? 100 : 0} delay={i * 50} />
                     {m.confidence === "check" && (
                       <span className="absolute left-3 top-3 bg-[#111] px-2 py-1 text-sm text-white">
                         check me

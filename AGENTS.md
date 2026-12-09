@@ -32,10 +32,10 @@ Done:
 - `tools/make_sprites.py` creates the square photo and 80×80 pixel sprite for a new module.
 - Scan page: camera tips, pick a photo, AI identification (Gemini vision in `/api/identify`), guess shown with confidence and summary. Needs `GEMINI_API_KEY` in `.env.local` (free key from Google AI Studio).
 - The library reads from Supabase (hosted Postgres): the `modules` table with RLS, saved scans insert into it, and the 9 original modules were seeded from `data/modules.ts` with `tools/seed.mts`.
+- Scanned photos are stored in the Supabase `modules` storage bucket; saved rows carry `image_url` and the library shows them.
 
 Not built yet (nav shows these as "soon"):
 - Scan: confirm or correct the AI guess, then save it to the library.
-- Storing the scanned photo (Supabase storage) - saved modules have no image yet.
 - Project guides and the AI help box.
 
 Placeholders the owner must fill in: every module has `qty: 1` and `location: null`. Two modules are `confidence: "check"` (the 1.8 inch TFT and the USB boost converter) because the photo didn't show a readable chip or part number.

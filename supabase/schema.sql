@@ -27,3 +27,16 @@ drop policy if exists "read modules" on modules;
 drop policy if exists "add modules" on modules;
 create policy "read modules" on modules for select using (true);
 create policy "add modules" on modules for insert with check (true);
+
+-- A saved scan photo lives in Supabase storage; null means the file in public/modules/.
+alter table modules add column if not exists image_url text;
+
+-- Storage bucket for module photos (public read, like the table).
+insert into storage.buckets (id, name, public)
+values ('modules', 'modules', true)
+on conflict (id) do nothing;
+
+drop policy if exists "read module photos" on storage.objects;
+drop policy if exists "upload module photos" on storage.objects;
+create policy "read module photos" on storage.objects for select using (bucket_id = 'modules');
+create policy "upload module photos" on storage.objects for insert with check (bucket_id = 'modules');

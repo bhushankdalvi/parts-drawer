@@ -1,6 +1,6 @@
-// POST /api/modules - saves one confirmed module to the library (Supabase).
+// POST /api/modules - saves one confirmed module: photo to storage, row to the table.
 //
-// The browser sends JSON: { name, category, confidence?, summary? }.
+// The browser sends FormData: photo (file), name, category, confidence?, summary?.
 // Only this server route holds the Supabase key, same idea as /api/identify.
 import { categories } from "@/data/modules";
 
@@ -15,11 +15,12 @@ function slugify(name: string): string {
 }
 
 export async function POST(request: Request) {
-  const body = await request.json().catch(() => null);
-  const name = typeof body?.name === "string" ? body.name.trim() : "";
-  const category = categories.some((c) => c.id === body?.category)
-    ? (body.category as string)
-    : "unknown";
+  const form = await request.formData();
+  const name = String(form.get("name") ?? "").trim();
+  const categoryRaw = String(form.get("category") ?? "");
+  const category = categories.some((c) => c.id === categoryRaw) ? categoryRaw : "unknown";
+  const summary = String(form.get("summary") ?? "");
+  const photo = form.get("photo");
 
   if (!name) {
     return Response.json({ error: "a name is required" }, { status: 400 });
@@ -34,16 +35,37 @@ export async function POST(request: Request) {
     );
   }
 
+  // short random tail so two modules with the same name don't clash
+  const id = `${slugify(name)}-${Math.random().toString(36).slice(2, 6)}`;
+  let imageUrl: string | null = null;
+
+  if (photo instanceof File && photo.type.startsWith("image/")) {
+    const upload = await fetch(`${url}/storage/v1/object/modules/${id}.jpg`, {
+      method: "POST",
+      headers: {
+        apikey: key,
+        Authorization: `Bearer ${key}`,
+        "Content-Type": photo.type,
+      },
+      body: await photo.arrayBuffer(),
+    });
+    if (!upload.ok) {
+      console.error("storage error", upload.status, await upload.text());
+      return Response.json({ error: `the photo storage said ${upload.status}` }, { status: 502 });
+    }
+    imageUrl = `${url}/storage/v1/object/public/modules/${id}.jpg`;
+  }
+
   const row = {
-    // short random tail so two modules with the same name don't clash
-    id: `${slugify(name)}-${Math.random().toString(36).slice(2, 6)}`,
+    id,
     name,
     category,
     qty: 1,
     location: null,
     // our modules use "high" or "check"; the ai says high/medium/low
-    confidence: body?.confidence === "high" ? "high" : "check",
-    summary: typeof body?.summary === "string" ? body.summary : null,
+    confidence: form.get("confidence") === "high" ? "high" : "check",
+    summary: summary || null,
+    image_url: imageUrl,
   };
 
   const res = await fetch(`${url}/rest/v1/modules`, {

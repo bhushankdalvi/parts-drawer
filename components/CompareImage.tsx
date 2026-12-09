@@ -4,13 +4,21 @@ import { useState } from "react";
 import ModuleImage from "./ModuleImage";
 
 // Photo and pixel art in one frame, with a slider to drag between them.
-export default function CompareImage({ id, alt }: { id: string; alt: string }) {
+export default function CompareImage({
+  id,
+  src,
+  alt,
+}: {
+  id: string;
+  src?: string;
+  alt: string;
+}) {
   const [mix, setMix] = useState(50);
 
   return (
     <div>
       <div className="relative aspect-square overflow-hidden bg-[var(--tile)]">
-        <ModuleImage id={id} alt={alt} mix={mix} animate={false} divider />
+        <ModuleImage id={id} src={src} alt={alt} mix={mix} animate={false} divider />
       </div>
       <div className="mt-4 flex items-center gap-4 text-lg">
         <span aria-hidden="true">photo</span>

@@ -13,6 +13,7 @@ type Row = {
   summary: string | null;
   facts: string[] | null;
   seen_on: string | null;
+  image_url: string | null;
 };
 
 function toModule(row: Row): Module {
@@ -27,6 +28,7 @@ function toModule(row: Row): Module {
     summary: row.summary ?? "",
     facts: row.facts ?? [],
     seenOn: row.seen_on ?? "",
+    imageUrl: row.image_url ?? `/modules/${row.id}.jpg`,
   };
 }
 

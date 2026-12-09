@@ -29,6 +29,7 @@ export interface Module {
   summary: string;
   facts: string[];
   seenOn: string;
+  imageUrl?: string; // where the photo lives; default is /modules/<id>.jpg
 }
 
 export const categories: { id: Category; label: string }[] = [
