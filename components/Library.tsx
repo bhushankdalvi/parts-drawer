@@ -153,28 +153,47 @@ export default function Library({ modules }: { modules: Module[] }) {
           </button>
         </div>
       ) : (
-        <ul className="grid grid-cols-[repeat(auto-fill,minmax(230px,1fr))] gap-x-6 gap-y-10">
-          {shown.map((m) => (
-            <li key={m.id} className="flex flex-col gap-2">
-              <Link href={`/modules/${m.id}`} className="group block">
-                <div className="relative aspect-square overflow-hidden rounded-[4px] bg-[var(--tile)]">
-                  <ModuleImage id={m.id} src={m.imageUrl} alt={m.name} mix={0} />
-                </div>
-                <div className="pt-3 text-xl group-hover:text-[var(--accent)]">{m.name}</div>
-                <div className="text-[var(--muted)]">{m.summary.split(".")[0]}</div>
-                <div className="flex flex-wrap items-center gap-2 pt-2">
-                  <Tag>{categoryLabel(m.category)}</Tag>
-                  {m.confidence === "check" && <Tag dark>check me</Tag>}
-                  <span className="text-sm text-[var(--muted)]">qty {m.qty}</span>
-                  <span className="text-sm text-[var(--muted)]">
-                    {m.location ?? "no location"}
-                  </span>
-                </div>
-              </Link>
-              {edit && <RemoveButton id={m.id} name={m.name} />}
-            </li>
-          ))}
-        </ul>
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[640px] text-left">
+            <thead className="text-sm text-[var(--muted)]">
+              <tr className="border-b border-[#dddddd]">
+                <th className="py-2 font-normal">item</th>
+                <th className="font-normal">available</th>
+                <th className="font-normal">category</th>
+                <th className="font-normal">location</th>
+                <th className="font-normal">tags</th>
+                {edit && <th className="font-normal"> </th>}
+              </tr>
+            </thead>
+            <tbody>
+              {shown.map((m) => (
+                <tr key={m.id} className="border-b border-[#eeeeee]">
+                  <td className="py-2">
+                    <Link href={`/modules/${m.id}`} className="flex items-center gap-3 hover:text-[var(--accent)]">
+                      <span className="relative block h-10 w-10 shrink-0 overflow-hidden rounded-[4px] bg-[var(--tile)]">
+                        <ModuleImage id={m.id} src={m.imageUrl} alt="" mix={0} />
+                      </span>
+                      <span>{m.name}</span>
+                    </Link>
+                  </td>
+                  <td>{m.qty}</td>
+                  <td>{categoryLabel(m.category)}</td>
+                  <td>{m.location ?? "-"}</td>
+                  <td className="py-2">
+                    <span className="flex flex-wrap gap-1">
+                      {m.confidence === "check" ? <Tag dark>check me</Tag> : <Tag>from markings</Tag>}
+                    </span>
+                  </td>
+                  {edit && (
+                    <td className="py-2">
+                      <RemoveButton id={m.id} name={m.name} />
+                    </td>
+                  )}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
     </div>
   );

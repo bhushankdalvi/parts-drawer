@@ -1,0 +1,138 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useState, type FormEvent } from "react";
+import { categories } from "@/data/modules";
+
+type Props = {
+  id: string;
+  name: string;
+  category: string;
+  summary: string;
+  confidence: string;
+};
+
+// Shown at the bottom of a module page when the guess was not high confidence.
+// The owner can fix the fields, or just say it looks right.
+export default function ModuleEditor({ id, name, category, summary, confidence }: Props) {
+  const router = useRouter();
+  const [draft, setDraft] = useState({ name, category, summary });
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [saved, setSaved] = useState(false);
+
+  async function save(event: FormEvent, nextConfidence?: "high") {
+    event.preventDefault();
+    if (!draft.name.trim()) return;
+    setBusy(true);
+    setError(null);
+    setSaved(false);
+    try {
+      const res = await fetch(`/api/modules?id=${encodeURIComponent(id)}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...draft,
+          confidence: nextConfidence ?? confidence,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error ?? "the server said no");
+      setSaved(true);
+      // re-render the page from the database (the editor may disappear if
+      // confidence is now high)
+      router.refresh();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "something went wrong");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <section
+      aria-labelledby="check-heading"
+      className="flex max-w-[560px] flex-col gap-4 border-t border-[#dddddd] pt-8"
+    >
+      <div>
+        <h2 id="check-heading" className="text-[22px] font-normal">
+          please check this one
+        </h2>
+        <p className="mt-1 text-lg text-[var(--muted)]">
+          this was a best guess from the photo. fix anything that is wrong.
+        </p>
+      </div>
+
+      <form onSubmit={(e) => save(e)} className="flex flex-col gap-4">
+        <div className="flex flex-col gap-1">
+          <label htmlFor={`check-name-${id}`} className="text-base">
+            name
+          </label>
+          <input
+            id={`check-name-${id}`}
+            value={draft.name}
+            onChange={(e) => setDraft({ ...draft, name: e.target.value })}
+            className="min-h-11 border border-[#dddddd] bg-white px-3 text-lg"
+          />
+        </div>
+
+        <div className="flex flex-col gap-1">
+          <label htmlFor={`check-category-${id}`} className="text-base">
+            category
+          </label>
+          <select
+            id={`check-category-${id}`}
+            value={draft.category}
+            onChange={(e) => setDraft({ ...draft, category: e.target.value })}
+            className="min-h-11 border border-[#dddddd] bg-white px-3 text-lg"
+          >
+            {categories.map((c) => (
+              <option key={c.id} value={c.id}>
+                {c.label}
+              </option>
+            ))}
+            <option value="unknown">unknown</option>
+          </select>
+        </div>
+
+        <div className="flex flex-col gap-1">
+          <label htmlFor={`check-summary-${id}`} className="text-base">
+            summary
+          </label>
+          <textarea
+            id={`check-summary-${id}`}
+            value={draft.summary}
+            onChange={(e) => setDraft({ ...draft, summary: e.target.value })}
+            rows={3}
+            className="border border-[#dddddd] bg-white px-3 py-2 text-lg"
+          />
+        </div>
+
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="submit"
+            disabled={busy}
+            className="min-h-11 cursor-pointer border border-[#111] px-5 py-3 text-lg hover:bg-[#111] hover:text-white disabled:cursor-wait disabled:opacity-50"
+          >
+            {busy ? "saving..." : "save changes"}
+          </button>
+          <button
+            type="button"
+            disabled={busy}
+            onClick={(e) => save(e, "high")}
+            className="min-h-11 cursor-pointer bg-[#111] px-5 py-3 text-lg text-white hover:bg-[var(--accent)] disabled:cursor-wait disabled:opacity-50"
+          >
+            looks right
+          </button>
+        </div>
+
+        {saved && <p className="text-lg">saved.</p>}
+        {error && (
+          <p role="alert" className="border border-[#111] p-3 text-base">
+            {error}
+          </p>
+        )}
+      </form>
+    </section>
+  );
+}

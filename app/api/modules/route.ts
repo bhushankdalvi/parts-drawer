@@ -67,8 +67,11 @@ export async function POST(request: Request) {
     id,
     name,
     category,
-    qty: 1,
-    location: null,
+    qty:
+      Number.isInteger(Number(form.get("qty"))) && Number(form.get("qty")) >= 0
+        ? Number(form.get("qty"))
+        : 1,
+    location: String(form.get("location") ?? "").trim() || null,
     // our modules use "high" or "check"; the ai says high/medium/low
     confidence: form.get("confidence") === "high" ? "high" : "check",
     summary: summary || null,
@@ -142,4 +145,56 @@ export async function DELETE(request: Request) {
   }
 
   return Response.json({ removed: rows[0].id });
+}
+
+// PATCH /api/modules?id=... - edits one module (name, category, summary, confidence).
+export async function PATCH(request: Request) {
+  const id = new URL(request.url).searchParams.get("id");
+  if (!id) {
+    return Response.json({ error: "an id is required" }, { status: 400 });
+  }
+
+  const url = process.env.SUPABASE_URL;
+  const key = process.env.SUPABASE_ANON_KEY;
+  if (!url || !key) {
+    return Response.json(
+      { error: "SUPABASE_URL or SUPABASE_ANON_KEY is missing - check .env.local" },
+      { status: 500 },
+    );
+  }
+
+  const body = await request.json().catch(() => null);
+  const patch: Record<string, unknown> = {};
+  if (typeof body?.name === "string" && body.name.trim()) patch.name = body.name.trim();
+  if (categories.some((c) => c.id === body?.category) || body?.category === "unknown") {
+    patch.category = body.category;
+  }
+  if (typeof body?.summary === "string") patch.summary = body.summary;
+  if (body?.confidence === "high" || body?.confidence === "check") {
+    patch.confidence = body.confidence;
+  }
+
+  if (Object.keys(patch).length === 0) {
+    return Response.json({ error: "nothing to change" }, { status: 400 });
+  }
+
+  const res = await fetch(`${url}/rest/v1/modules?id=eq.${encodeURIComponent(id)}`, {
+    method: "PATCH",
+    headers: {
+      apikey: key,
+      Authorization: `Bearer ${key}`,
+      "Content-Type": "application/json",
+      Prefer: "return=representation",
+    },
+    body: JSON.stringify(patch),
+  });
+  if (!res.ok) {
+    console.error("supabase edit error", res.status, await res.text());
+    return Response.json({ error: `the library said ${res.status}` }, { status: 502 });
+  }
+  const rows = await res.json();
+  if (!rows[0]) {
+    return Response.json({ error: "no module with that id" }, { status: 404 });
+  }
+  return Response.json(rows[0]);
 }

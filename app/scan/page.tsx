@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import ManualAdd from "@/components/ManualAdd";
 import ScanUpload from "@/components/ScanUpload";
 
 export const metadata: Metadata = { title: "scan · Parts Drawer" };
@@ -39,6 +40,7 @@ export default function ScanPage() {
       </section>
 
       <ScanUpload />
+      <ManualAdd />
     </div>
   );
 }

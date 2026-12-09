@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import ModuleImage from "@/components/ModuleImage";
+import ModuleEditor from "@/components/ModuleEditor";
 import { categoryLabel } from "@/data/modules";
 import { getModule } from "@/lib/modules";
 
@@ -83,6 +84,16 @@ async function ModuleDetail({ params }: Props) {
           )}
         </article>
       </div>
+
+      {m.confidence !== "high" && (
+        <ModuleEditor
+          id={m.id}
+          name={m.name}
+          category={m.category}
+          summary={m.summary}
+          confidence={m.confidence}
+        />
+      )}
     </div>
   );
 }
