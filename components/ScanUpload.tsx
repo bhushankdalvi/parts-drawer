@@ -11,6 +11,7 @@ type Guess = {
 };
 
 type Draft = { name: string; category: string };
+type Kept = Draft & { confidence?: string; summary?: string };
 
 // Interactive piece of the scan page: pick a photo, send it to the server,
 // check the guess that comes back. Client component: it has state and events.
@@ -20,7 +21,9 @@ export default function ScanUpload() {
   const [busy, setBusy] = useState(false);
   const [guess, setGuess] = useState<Guess | null>(null);
   const [draft, setDraft] = useState<Draft | null>(null);
-  const [kept, setKept] = useState<Draft | null>(null);
+  const [kept, setKept] = useState<Kept | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [savedId, setSavedId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   function handleChange(event: ChangeEvent<HTMLInputElement>) {
@@ -35,6 +38,7 @@ export default function ScanUpload() {
     setGuess(null);
     setDraft(null);
     setKept(null);
+    setSavedId(null);
     setError(null);
   }
 
@@ -44,6 +48,7 @@ export default function ScanUpload() {
     setGuess(null);
     setDraft(null);
     setKept(null);
+    setSavedId(null);
     setError(null);
     try {
       const form = new FormData();
@@ -64,9 +69,35 @@ export default function ScanUpload() {
   function keep(event: FormEvent) {
     event.preventDefault();
     if (!draft || !draft.name.trim()) return;
-    setKept({ name: draft.name.trim(), category: draft.category });
+    // carry the ai's confidence and summary along with the corrected fields
+    setKept({
+      name: draft.name.trim(),
+      category: draft.category,
+      confidence: guess?.confidence,
+      summary: guess?.summary,
+    });
     setGuess(null);
     setDraft(null);
+  }
+
+  async function save() {
+    if (!kept) return;
+    setSaving(true);
+    setError(null);
+    try {
+      const res = await fetch("/api/modules", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(kept),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error ?? "the server said no");
+      setSavedId(data.id);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "something went wrong");
+    } finally {
+      setSaving(false);
+    }
   }
 
   const keptCategory = kept
@@ -171,10 +202,21 @@ export default function ScanUpload() {
       )}
 
       {kept && (
-        <div className="flex max-w-[420px] flex-col gap-1 border border-[#111] p-4">
+        <div className="flex max-w-[420px] flex-col gap-2 border border-[#111] p-4">
           <p className="text-xl">{kept.name}</p>
           <p className="text-base text-[var(--muted)]">{keptCategory}</p>
-          <p className="text-base text-[var(--muted)]">kept - saving to the library comes next.</p>
+          {savedId ? (
+            <p className="text-base">saved to the library as {savedId}.</p>
+          ) : (
+            <button
+              type="button"
+              onClick={save}
+              disabled={saving}
+              className="min-h-11 w-fit cursor-pointer bg-[#111] px-5 py-3 text-lg text-white hover:bg-[var(--accent)] disabled:cursor-wait disabled:opacity-50"
+            >
+              {saving ? "saving..." : "save to library"}
+            </button>
+          )}
         </div>
       )}
 
