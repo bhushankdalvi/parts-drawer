@@ -6,7 +6,7 @@ type Guess = {
   name: string;
   category: string;
   confidence: string;
-  demo?: boolean;
+  summary?: string;
 };
 
 // Interactive piece of the scan page: pick a photo, send it to the server,
@@ -95,16 +95,13 @@ export default function ScanUpload() {
       )}
 
       {guess && (
-        <div className="flex max-w-[420px] flex-col gap-1 border border-[#dddddd] bg-[var(--tile)] p-4">
+        <div className="flex max-w-[420px] flex-col gap-2 border border-[#dddddd] bg-[var(--tile)] p-4">
           <p className="text-xl">{guess.name}</p>
           <p className="text-base text-[var(--muted)]">
             {guess.category} · confidence: {guess.confidence}
           </p>
-          {guess.demo && (
-            <p className="text-base text-[var(--muted)]">
-              demo guess - no ai is connected yet.
-            </p>
-          )}
+          {guess.summary && <p className="text-base leading-relaxed">{guess.summary}</p>}
+          <p className="text-base text-[var(--muted)]">ai guess - please check it.</p>
         </div>
       )}
 
