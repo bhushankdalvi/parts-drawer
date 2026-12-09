@@ -30,9 +30,10 @@ Done:
 - Module detail page with a drag slider between photo and pixel versions, facts, and how the module was identified.
 - 9 real modules from the owner's photos.
 - `tools/make_sprites.py` creates the square photo and 80×80 pixel sprite for a new module.
+- Scan page: camera tips, pick a photo, AI identification (Gemini vision in `/api/identify`), guess shown with confidence and summary. Needs `GEMINI_API_KEY` in `.env.local` (free key from Google AI Studio).
 
 Not built yet (nav shows these as "soon"):
-- Scan page: upload, AI identification, confirm or correct, save.
+- Scan: confirm or correct the AI guess, then save it to the library.
 - A camera-tips screen before scanning (one module, plain background, good light, try the back of the board).
 - Project guides and the AI help box.
 - A database. Modules live in `data/modules.ts` for now.
@@ -106,8 +107,8 @@ Chosen by the owner from reference sites. Keep to it.
 ## Suggested next steps (in order)
 
 1. Owner fills in real `qty` and `location`, confirms the two "check me" modules, and retakes clean photos (plain background, one module each, front and back).
-2. Build the camera-tips and upload screen, then a server route that sends the photo to a vision model and returns a name, category, and confidence.
-3. Build the confirm-or-correct screen, then save to the library (introduce the database here).
+2. Done: camera-tips, upload and the vision route (`/api/identify`). Next: the confirm-or-correct screen.
+3. Save the confirmed module to the library (introduce the database here).
 4. Test identification on 15–20 modules including look-alikes, and record the accuracy for the portfolio write-up.
 5. Project guides in the catalogue-spread style, then the "ask about this step" helper grounded in the owner's library.
 6. Deploy, polish, write the README and a short case study.
