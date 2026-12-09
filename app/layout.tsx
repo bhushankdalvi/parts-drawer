@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import SiteNav from "@/components/SiteNav";
+import { EditModeProvider } from "@/components/EditMode";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -12,8 +13,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className="h-full antialiased">
       <body className="flex min-h-full flex-col">
-        <SiteNav />
-        <main className="mx-auto w-full max-w-[1200px] flex-1 px-6 pb-20 pt-10">{children}</main>
+        <EditModeProvider>
+          <SiteNav />
+          <main className="mx-auto w-full max-w-[1200px] flex-1 px-6 pb-20 pt-10">{children}</main>
+        </EditModeProvider>
       </body>
     </html>
   );

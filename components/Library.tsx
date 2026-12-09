@@ -4,13 +4,15 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { categories, categoryLabel, type Category, type Module } from "@/data/modules";
 import CategoryIcon from "./CategoryIcon";
+import { useEditMode } from "./EditMode";
 import ModuleImage from "./ModuleImage";
 import RemoveButton from "./RemoveButton";
 import StyleSwitch from "./StyleSwitch";
 
 const STORAGE_KEY = "parts-drawer-card-style";
 
-export default function Library({ modules, edit = false }: { modules: Module[]; edit?: boolean }) {
+export default function Library({ modules }: { modules: Module[] }) {
+  const { edit, toggle } = useEditMode();
   const [pixel, setPixel] = useState(false);
   const [category, setCategory] = useState<Category | "all">("all");
   const [query, setQuery] = useState("");
@@ -65,12 +67,13 @@ export default function Library({ modules, edit = false }: { modules: Module[]; 
       {edit && (
         <div className="flex flex-wrap items-center justify-between gap-4 bg-[var(--tile)] px-4 py-3">
           <p className="text-lg">editing - remove a module under its card</p>
-          <Link
-            href="/"
+          <button
+            type="button"
+            onClick={toggle}
             className="inline-flex min-h-11 items-center bg-[#111] px-4 text-lg text-white hover:bg-[var(--accent)]"
           >
             done
-          </Link>
+          </button>
         </div>
       )}
 
