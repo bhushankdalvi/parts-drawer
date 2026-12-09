@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, type ChangeEvent } from "react";
+import { useState, type ChangeEvent, type FormEvent } from "react";
+import { categories } from "@/data/modules";
 
 type Guess = {
   name: string;
@@ -9,13 +10,17 @@ type Guess = {
   summary?: string;
 };
 
+type Draft = { name: string; category: string };
+
 // Interactive piece of the scan page: pick a photo, send it to the server,
-// show the guess that comes back. Client component: it has state and events.
+// check the guess that comes back. Client component: it has state and events.
 export default function ScanUpload() {
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [guess, setGuess] = useState<Guess | null>(null);
+  const [draft, setDraft] = useState<Draft | null>(null);
+  const [kept, setKept] = useState<Draft | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   function handleChange(event: ChangeEvent<HTMLInputElement>) {
@@ -28,6 +33,8 @@ export default function ScanUpload() {
     setFile(picked);
     setPreview(URL.createObjectURL(picked));
     setGuess(null);
+    setDraft(null);
+    setKept(null);
     setError(null);
   }
 
@@ -35,6 +42,8 @@ export default function ScanUpload() {
     if (!file) return;
     setBusy(true);
     setGuess(null);
+    setDraft(null);
+    setKept(null);
     setError(null);
     try {
       const form = new FormData();
@@ -43,12 +52,26 @@ export default function ScanUpload() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? "the server said no");
       setGuess(data);
+      // Start the editable draft from the AI's answer; the owner can fix it.
+      setDraft({ name: data.name, category: data.category });
     } catch (err) {
       setError(err instanceof Error ? err.message : "something went wrong");
     } finally {
       setBusy(false);
     }
   }
+
+  function keep(event: FormEvent) {
+    event.preventDefault();
+    if (!draft || !draft.name.trim()) return;
+    setKept({ name: draft.name.trim(), category: draft.category });
+    setGuess(null);
+    setDraft(null);
+  }
+
+  const keptCategory = kept
+    ? (categories.find((c) => c.id === kept.category)?.label ?? kept.category)
+    : null;
 
   return (
     <div className="flex flex-col gap-4">
@@ -94,14 +117,64 @@ export default function ScanUpload() {
         </button>
       )}
 
-      {guess && (
-        <div className="flex max-w-[420px] flex-col gap-2 border border-[#dddddd] bg-[var(--tile)] p-4">
-          <p className="text-xl">{guess.name}</p>
+      {guess && draft && (
+        <form
+          onSubmit={keep}
+          className="flex max-w-[420px] flex-col gap-3 border border-[#dddddd] bg-[var(--tile)] p-4"
+        >
           <p className="text-base text-[var(--muted)]">
-            {guess.category} · confidence: {guess.confidence}
+            ai guess · confidence: {guess.confidence} - please check it.
           </p>
-          {guess.summary && <p className="text-base leading-relaxed">{guess.summary}</p>}
-          <p className="text-base text-[var(--muted)]">ai guess - please check it.</p>
+
+          <div className="flex flex-col gap-1">
+            <label htmlFor="guess-name" className="text-base">
+              name
+            </label>
+            <input
+              id="guess-name"
+              value={draft.name}
+              onChange={(e) => setDraft({ ...draft, name: e.target.value })}
+              className="min-h-11 border border-[#dddddd] bg-white px-3 text-lg"
+            />
+          </div>
+
+          <div className="flex flex-col gap-1">
+            <label htmlFor="guess-category" className="text-base">
+              category
+            </label>
+            <select
+              id="guess-category"
+              value={draft.category}
+              onChange={(e) => setDraft({ ...draft, category: e.target.value })}
+              className="min-h-11 border border-[#dddddd] bg-white px-3 text-lg"
+            >
+              {categories.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.label}
+                </option>
+              ))}
+              <option value="unknown">unknown</option>
+            </select>
+          </div>
+
+          {guess.summary && (
+            <p className="text-base leading-relaxed text-[var(--muted)]">{guess.summary}</p>
+          )}
+
+          <button
+            type="submit"
+            className="min-h-11 w-fit cursor-pointer border border-[#111] px-5 py-3 text-lg hover:bg-[#111] hover:text-white"
+          >
+            keep this
+          </button>
+        </form>
+      )}
+
+      {kept && (
+        <div className="flex max-w-[420px] flex-col gap-1 border border-[#111] p-4">
+          <p className="text-xl">{kept.name}</p>
+          <p className="text-base text-[var(--muted)]">{keptCategory}</p>
+          <p className="text-base text-[var(--muted)]">kept - saving to the library comes next.</p>
         </div>
       )}
 
