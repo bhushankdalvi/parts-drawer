@@ -94,3 +94,52 @@ export async function POST(request: Request) {
   const saved = (await res.json())[0];
   return Response.json(saved, { status: 201 });
 }
+
+// DELETE /api/modules?id=... - removes one module and its stored photo.
+export async function DELETE(request: Request) {
+  const id = new URL(request.url).searchParams.get("id");
+  if (!id) {
+    return Response.json({ error: "an id is required" }, { status: 400 });
+  }
+
+  const url = process.env.SUPABASE_URL;
+  const key = process.env.SUPABASE_ANON_KEY;
+  if (!url || !key) {
+    return Response.json(
+      { error: "SUPABASE_URL or SUPABASE_ANON_KEY is missing - check .env.local" },
+      { status: 500 },
+    );
+  }
+
+  // Delete the row and get it back, so we know which photo to remove too.
+  const res = await fetch(`${url}/rest/v1/modules?id=eq.${encodeURIComponent(id)}`, {
+    method: "DELETE",
+    headers: {
+      apikey: key,
+      Authorization: `Bearer ${key}`,
+      Prefer: "return=representation",
+    },
+  });
+  if (!res.ok) {
+    console.error("supabase delete error", res.status, await res.text());
+    return Response.json({ error: `the library said ${res.status}` }, { status: 502 });
+  }
+  const rows = await res.json();
+  if (!rows[0]) {
+    return Response.json({ error: "no module with that id" }, { status: 404 });
+  }
+
+  // Best effort: remove the stored photo as well.
+  const imageUrl: string | null = rows[0].image_url;
+  const marker = "/storage/v1/object/public/modules/";
+  if (imageUrl?.includes(marker)) {
+    const name = imageUrl.split(marker)[1];
+    const del = await fetch(`${url}/storage/v1/object/modules/${name}`, {
+      method: "DELETE",
+      headers: { apikey: key, Authorization: `Bearer ${key}` },
+    });
+    if (!del.ok) console.error("storage delete failed", del.status, await del.text());
+  }
+
+  return Response.json({ removed: rows[0].id });
+}

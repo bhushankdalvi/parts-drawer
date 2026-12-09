@@ -55,6 +55,14 @@ export default function CategoryIcon({ id }: { id: Category | "all" }) {
           <path d="M54 28v8M32 22l-7 11h12l-7 9" />
         </svg>
       );
+    case "inputs":
+      return (
+        <svg {...common}>
+          <rect x="14" y="14" width="36" height="36" rx="4" />
+          <circle cx="32" cy="32" r="10" />
+          <path d="M24 8v6M40 8v6M24 50v6M40 50v6" />
+        </svg>
+      );
     default:
       return (
         <svg {...common}>

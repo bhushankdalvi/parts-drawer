@@ -5,11 +5,12 @@ import { useEffect, useMemo, useState } from "react";
 import { categories, categoryLabel, type Category, type Module } from "@/data/modules";
 import CategoryIcon from "./CategoryIcon";
 import ModuleImage from "./ModuleImage";
+import RemoveButton from "./RemoveButton";
 import StyleSwitch from "./StyleSwitch";
 
 const STORAGE_KEY = "parts-drawer-card-style";
 
-export default function Library({ modules }: { modules: Module[] }) {
+export default function Library({ modules, edit = false }: { modules: Module[]; edit?: boolean }) {
   const [pixel, setPixel] = useState(false);
   const [category, setCategory] = useState<Category | "all">("all");
   const [query, setQuery] = useState("");
@@ -60,6 +61,18 @@ export default function Library({ modules }: { modules: Module[] }) {
         </div>
         <StyleSwitch pixel={pixel} onChange={changeStyle} />
       </div>
+
+      {edit && (
+        <div className="flex flex-wrap items-center justify-between gap-4 bg-[var(--tile)] px-4 py-3">
+          <p className="text-lg">editing - remove a module under its card</p>
+          <Link
+            href="/"
+            className="inline-flex min-h-11 items-center bg-[#111] px-4 text-lg text-white hover:bg-[var(--accent)]"
+          >
+            done
+          </Link>
+        </div>
+      )}
 
       <section aria-labelledby="topics-heading" className="flex flex-col gap-4">
         <h2 id="topics-heading" className="text-[22px] font-normal">
@@ -131,7 +144,7 @@ export default function Library({ modules }: { modules: Module[] }) {
         ) : (
           <ul className="grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-x-6 gap-y-10">
             {shown.map((m, i) => (
-              <li key={m.id}>
+              <li key={m.id} className="flex flex-col gap-2">
                 <Link href={`/modules/${m.id}`} className="group block">
                   <div className="relative aspect-square overflow-hidden bg-[var(--tile)]">
                     <ModuleImage id={m.id} src={m.imageUrl} alt={m.name} mix={pixel ? 100 : 0} delay={i * 50} />
@@ -146,6 +159,7 @@ export default function Library({ modules }: { modules: Module[] }) {
                     {categoryLabel(m.category)} · qty {m.qty} · {m.location ?? "location not set"}
                   </div>
                 </Link>
+                {edit && <RemoveButton id={m.id} name={m.name} />}
               </li>
             ))}
           </ul>

@@ -13,7 +13,8 @@ export type Category =
   | "displays"
   | "storage"
   | "audio"
-  | "power";
+  | "power"
+  | "inputs";
 
 // "high"  = identified from text printed on the board
 // "check" = best guess, you should confirm it
@@ -39,6 +40,7 @@ export const categories: { id: Category; label: string }[] = [
   { id: "storage", label: "storage" },
   { id: "audio", label: "audio" },
   { id: "power", label: "power" },
+  { id: "inputs", label: "inputs" },
 ];
 
 export const modules: Module[] = [

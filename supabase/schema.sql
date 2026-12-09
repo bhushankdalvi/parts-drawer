@@ -25,8 +25,10 @@ alter table modules enable row level security;
 -- Tighten this (auth) before it is really public.
 drop policy if exists "read modules" on modules;
 drop policy if exists "add modules" on modules;
+drop policy if exists "remove modules" on modules;
 create policy "read modules" on modules for select using (true);
 create policy "add modules" on modules for insert with check (true);
+create policy "remove modules" on modules for delete using (true);
 
 -- A saved scan photo lives in Supabase storage; null means the file in public/modules/.
 alter table modules add column if not exists image_url text;
@@ -38,5 +40,7 @@ on conflict (id) do nothing;
 
 drop policy if exists "read module photos" on storage.objects;
 drop policy if exists "upload module photos" on storage.objects;
+drop policy if exists "remove module photos" on storage.objects;
 create policy "read module photos" on storage.objects for select using (bucket_id = 'modules');
 create policy "upload module photos" on storage.objects for insert with check (bucket_id = 'modules');
+create policy "remove module photos" on storage.objects for delete using (bucket_id = 'modules');

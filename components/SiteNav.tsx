@@ -23,6 +23,24 @@ export default function SiteNav() {
         <span className="min-h-11 text-[#767676]">
           projects <span className="align-middle text-sm">soon</span>
         </span>
+        <Link
+          href="/?edit=1"
+          aria-label="edit the library"
+          className="ml-auto flex min-h-11 min-w-11 items-center justify-center hover:text-[var(--accent)]"
+        >
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            aria-hidden="true"
+          >
+            <path d="M4 20l4-1L19 8l-3-3L5 16l-1 4z" />
+            <path d="M14 6l3 3" />
+          </svg>
+        </Link>
       </nav>
     </header>
   );
