@@ -1,13 +1,8 @@
-"use client";
-
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 
 // Projects is designed but not built yet, so it is shown as "soon"
 // instead of a link that goes nowhere.
 export default function SiteNav() {
-  const pathname = usePathname();
-
   return (
     <header className="mx-auto w-full max-w-[1200px] px-6 pt-8">
       <nav
@@ -19,18 +14,10 @@ export default function SiteNav() {
           <br />
           drawer
         </Link>
-        <Link
-          href="/"
-          aria-current={pathname === "/" ? "page" : undefined}
-          className="min-h-11 hover:text-[var(--accent)]"
-        >
+        <Link href="/" className="min-h-11 hover:text-[var(--accent)]">
           library
         </Link>
-        <Link
-          href="/scan"
-          aria-current={pathname === "/scan" ? "page" : undefined}
-          className="min-h-11 hover:text-[var(--accent)]"
-        >
+        <Link href="/scan" className="min-h-11 hover:text-[var(--accent)]">
           scan
         </Link>
         <span className="min-h-11 text-[#767676]">

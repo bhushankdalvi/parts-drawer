@@ -31,20 +31,20 @@ Done:
 - 9 real modules from the owner's photos.
 - `tools/make_sprites.py` creates the square photo and 80×80 pixel sprite for a new module.
 - Scan page: camera tips, pick a photo, AI identification (Gemini vision in `/api/identify`), guess shown with confidence and summary. Needs `GEMINI_API_KEY` in `.env.local` (free key from Google AI Studio).
+- The library reads from Supabase (hosted Postgres): the `modules` table with RLS, saved scans insert into it, and the 9 original modules were seeded from `data/modules.ts` with `tools/seed.mts`.
 
 Not built yet (nav shows these as "soon"):
 - Scan: confirm or correct the AI guess, then save it to the library.
-- A camera-tips screen before scanning (one module, plain background, good light, try the back of the board).
+- Storing the scanned photo (Supabase storage) - saved modules have no image yet.
 - Project guides and the AI help box.
-- A database. Modules live in `data/modules.ts` for now.
 
 Placeholders the owner must fill in: every module has `qty: 1` and `location: null`. Two modules are `confidence: "check"` (the 1.8 inch TFT and the USB boost converter) because the photo didn't show a readable chip or part number.
 
 ## Tech stack
 
 - Next.js 16 (App Router) with TypeScript and Tailwind CSS v4. No ESLint (it was left out on purpose).
-- No database yet. When one is needed, the plan is Supabase for data and photos.
-- AI identification will use a vision-capable model API called from a server route, so the API key never reaches the browser.
+- Database: Supabase (hosted Postgres) for the module library. Photos still live in `public/modules/`.
+- AI identification uses Gemini (vision) from the server route `/api/identify`, so the API key never reaches the browser.
 - Hosting plan: Vercel.
 
 ## Commands
@@ -62,7 +62,10 @@ Always run `npm run build` after changes and fix any errors before calling a tas
 
 | Path | What it is |
 |---|---|
-| `data/modules.ts` | The module list and categories. Single source of truth for now. |
+| `data/modules.ts` | Module types, categories, and the starting data (seeded into the database) |
+| `lib/modules.ts` | Server-side database reads: `getModules`, `getModule` |
+| `supabase/schema.sql` | The table, its columns and RLS policies - safe to re-run any time |
+| `tools/seed.mts` | Pushes `data/modules.ts` into the table (run with `node tools/seed.mts`) |
 | `app/page.tsx` | Home page, renders `components/Library.tsx` |
 | `app/modules/[id]/page.tsx` | Module detail page. `params` is a Promise in this Next.js version. |
 | `app/layout.tsx`, `app/globals.css` | Shell, nav, colors, fonts |
@@ -107,8 +110,8 @@ Chosen by the owner from reference sites. Keep to it.
 ## Suggested next steps (in order)
 
 1. Owner fills in real `qty` and `location`, confirms the two "check me" modules, and retakes clean photos (plain background, one module each, front and back).
-2. Done: camera-tips, upload and the vision route (`/api/identify`). Next: the confirm-or-correct screen.
-3. Save the confirmed module to the library (introduce the database here).
+2. Done: the scan flow (camera tips, upload, vision guess, confirm or correct, save to the library). Test it on more modules and record accuracy.
+3. Store the scanned photo too (Supabase storage), so saved modules get real images.
 4. Test identification on 15–20 modules including look-alikes, and record the accuracy for the portfolio write-up.
 5. Project guides in the catalogue-spread style, then the "ask about this step" helper grounded in the owner's library.
 6. Deploy, polish, write the README and a short case study.

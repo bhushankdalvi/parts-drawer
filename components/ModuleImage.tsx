@@ -1,3 +1,7 @@
+"use client";
+
+import { useState } from "react";
+
 // Shows a module's photo with its pixel-art version wiped in on top.
 // `mix` is how much of the card (0 to 100, from the left) shows pixel art:
 //   0   = all photo
@@ -21,6 +25,18 @@ export default function ModuleImage({
   animate = true,
   divider = false,
 }: Props) {
+  // A module saved from a scan has no image files yet - show a placeholder
+  // instead of the browser's broken-image icon.
+  const [broken, setBroken] = useState(false);
+
+  if (broken) {
+    return (
+      <div className="absolute inset-0 flex items-center justify-center bg-[var(--tile)] p-6 text-center text-lg text-[var(--muted)]">
+        no photo yet
+      </div>
+    );
+  }
+
   return (
     <div className="absolute inset-0">
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -28,6 +44,7 @@ export default function ModuleImage({
         src={`/modules/${id}.jpg`}
         alt={alt}
         loading="lazy"
+        onError={() => setBroken(true)}
         className="absolute inset-0 h-full w-full object-cover"
       />
       {/* eslint-disable-next-line @next/next/no-img-element */}

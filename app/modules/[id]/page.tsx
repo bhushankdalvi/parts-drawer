@@ -1,24 +1,30 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import CompareImage from "@/components/CompareImage";
-import { categoryLabel, getModule, modules } from "@/data/modules";
+import { categoryLabel } from "@/data/modules";
+import { getModule } from "@/lib/modules";
 
 type Props = { params: Promise<{ id: string }> };
 
-export function generateStaticParams() {
-  return modules.map((m) => ({ id: m.id }));
-}
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
-  const m = getModule(id);
+  const m = await getModule(id);
   return { title: m ? `${m.name} · Parts Drawer` : "Not found · Parts Drawer" };
 }
 
-export default async function ModulePage({ params }: Props) {
+export default function ModulePage({ params }: Props) {
+  return (
+    <Suspense fallback={<p className="text-[var(--muted)]">loading module...</p>}>
+      <ModuleDetail params={params} />
+    </Suspense>
+  );
+}
+
+async function ModuleDetail({ params }: Props) {
   const { id } = await params;
-  const m = getModule(id);
+  const m = await getModule(id);
   if (!m) notFound();
 
   return (
@@ -53,22 +59,26 @@ export default async function ModulePage({ params }: Props) {
 
           <p className="text-xl leading-relaxed">{m.summary}</p>
 
-          <section className="border-t border-[#dddddd] pt-6">
-            <h2 className="text-[22px] font-normal">good to know</h2>
-            <ul className="mt-3 flex flex-col gap-2 text-lg leading-relaxed">
-              {m.facts.map((f) => (
-                <li key={f} className="flex gap-3">
-                  <span aria-hidden="true">–</span>
-                  <span>{f}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
+          {m.facts.length > 0 && (
+            <section className="border-t border-[#dddddd] pt-6">
+              <h2 className="text-[22px] font-normal">good to know</h2>
+              <ul className="mt-3 flex flex-col gap-2 text-lg leading-relaxed">
+                {m.facts.map((f) => (
+                  <li key={f} className="flex gap-3">
+                    <span aria-hidden="true">–</span>
+                    <span>{f}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
-          <section className="border-t border-[#dddddd] pt-6">
-            <h2 className="text-[22px] font-normal">how it was identified</h2>
-            <p className="mt-2 text-lg leading-relaxed text-[var(--muted)]">{m.seenOn}</p>
-          </section>
+          {m.seenOn && (
+            <section className="border-t border-[#dddddd] pt-6">
+              <h2 className="text-[22px] font-normal">how it was identified</h2>
+              <p className="mt-2 text-lg leading-relaxed text-[var(--muted)]">{m.seenOn}</p>
+            </section>
+          )}
         </article>
       </div>
     </div>
