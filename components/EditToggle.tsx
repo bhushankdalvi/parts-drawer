@@ -14,7 +14,7 @@ export default function EditToggle() {
       aria-label="edit the library"
       className={
         "flex min-h-11 min-w-11 items-center justify-center " +
-        (edit ? "bg-[#111] text-white" : "hover:text-[var(--accent)]")
+        (edit ? "bg-[var(--foreground)] text-[var(--background)]" : "hover:text-[var(--accent)]")
       }
     >
       <svg

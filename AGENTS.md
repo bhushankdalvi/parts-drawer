@@ -85,12 +85,12 @@ To add a module: run `tools/make_sprites.py`, then add an entry with the same `i
 Chosen by the owner from reference sites. Keep to it.
 
 - **Layout and type:** inspired by Teenage Engineering's store: lots of white space, large light-weight type, flat grey tiles, minimal chrome. Do not copy its icons or branding.
-- **Topics row:** icon tiles with counts, like Hackster's "Explore Top Topics".
+- **Topics row:** icon tiles with counts, like Hackster's "Explore Top Topics". (Removed for now - the library uses a category dropdown instead.)
 - **Inventory info:** simple and informative: name, category, quantity, location.
 - **Scan flow (to build):** modelled on Brickit: scan, confirm or correct, then see ideas.
 - **Project steps (to build):** catalogue-style spread: picture and lettered parts list on one side, numbered steps on the other.
-- **Cards show both photo and pixel art**, switchable with a slider. Home leads with the library.
-- Colors: white background, `#111` text, `#f4f4f4` tiles, `#c2410c` accent for hover. Light theme only.
+- **Home is a plain catalogue grid** (photo, name, qty, location); the library page (`/library`) does the managing: filters, search, edit mode, add item. Cards show the photo.
+- Colors: CSS variables in `app/globals.css` - white background, `#111` text, `#f4f4f4` tiles, `#c2410c` accent for hover. A sun/moon toggle in the nav switches light/dark (remembered in `localStorage`, follows the OS until picked).
 - A design mockup of home, scan and steps screens exists as a canvas artifact in the owner's Claude workspace, titled "Module Library Mockup".
 
 ## Rules for working here

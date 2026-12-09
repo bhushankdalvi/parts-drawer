@@ -35,7 +35,7 @@ export default function RemoveButton({ id, name }: { id: string; name: string })
       <button
         type="button"
         onClick={() => setArmed(true)}
-        className="min-h-11 w-fit border border-[#dddddd] px-4 text-base hover:border-[#111] hover:text-[var(--accent)]"
+        className="min-h-11 w-fit border border-[var(--line)] px-4 text-base hover:border-[var(--foreground)] hover:text-[var(--accent)]"
       >
         remove <span className="sr-only">{name}</span>
       </button>
@@ -49,7 +49,7 @@ export default function RemoveButton({ id, name }: { id: string; name: string })
           type="button"
           onClick={remove}
           disabled={busy}
-          className="min-h-11 bg-[#111] px-3 text-base text-white hover:bg-[var(--accent)] disabled:cursor-wait disabled:opacity-50"
+          className="min-h-11 bg-[var(--foreground)] px-3 text-base text-[var(--background)] hover:bg-[var(--accent)] disabled:cursor-wait disabled:opacity-50"
         >
           {busy ? "removing..." : "remove?"}
         </button>
@@ -57,7 +57,7 @@ export default function RemoveButton({ id, name }: { id: string; name: string })
           type="button"
           onClick={() => setArmed(false)}
           disabled={busy}
-          className="min-h-11 border border-[#dddddd] px-3 text-base"
+          className="min-h-11 border border-[var(--line)] px-3 text-base"
         >
           no
         </button>

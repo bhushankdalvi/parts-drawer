@@ -14,7 +14,7 @@ function Tag({ children, dark = false }: { children: React.ReactNode; dark?: boo
     <span
       className={
         "w-fit rounded-full px-2 py-0.5 text-sm " +
-        (dark ? "bg-[#111] text-white" : "border border-[#dddddd] text-[var(--muted)]")
+        (dark ? "bg-[var(--foreground)] text-[var(--background)]" : "border border-[var(--line)] text-[var(--muted)]")
       }
     >
       {children}
@@ -54,7 +54,7 @@ export default function Library({ modules }: { modules: Module[] }) {
           <EditToggle />
           <Link
             href="/scan"
-            className="inline-flex min-h-11 items-center rounded-full bg-[#111] px-5 text-lg text-white hover:bg-[var(--accent)]"
+            className="inline-flex min-h-11 items-center rounded-full bg-[var(--foreground)] px-5 text-lg text-[var(--background)] hover:bg-[var(--accent)]"
           >
             + add item
           </Link>
@@ -64,7 +64,7 @@ export default function Library({ modules }: { modules: Module[] }) {
       <div className="flex flex-wrap items-center gap-3">
         <div className="flex min-h-12 items-center gap-2">
           {searchOpen && (
-            <label className="flex min-h-12 w-full items-center gap-3 rounded-full border border-[#dddddd] px-4 sm:w-[340px]">
+            <label className="flex min-h-12 w-full items-center gap-3 rounded-full border border-[var(--line)] px-4 sm:w-[340px]">
               <span className="sr-only">Search modules</span>
               <input
                 autoFocus
@@ -72,7 +72,7 @@ export default function Library({ modules }: { modules: Module[] }) {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="search modules"
-                className="h-12 w-full bg-transparent text-lg outline-none placeholder:text-[#767676]"
+                className="h-12 w-full bg-transparent text-lg outline-none placeholder:text-[var(--placeholder)]"
               />
             </label>
           )}
@@ -81,7 +81,7 @@ export default function Library({ modules }: { modules: Module[] }) {
             aria-label={searchOpen ? "close search" : "search modules"}
             aria-expanded={searchOpen}
             onClick={toggleSearch}
-            className="flex min-h-12 min-w-12 items-center justify-center rounded-full border border-[#dddddd] hover:bg-[var(--tile)]"
+            className="flex min-h-12 min-w-12 items-center justify-center rounded-full border border-[var(--line)] hover:bg-[var(--tile)]"
           >
             {searchOpen ? (
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -101,7 +101,7 @@ export default function Library({ modules }: { modules: Module[] }) {
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value as Category | "all")}
-            className="min-h-12 appearance-none rounded-full border border-[#dddddd] bg-transparent py-0 pl-4 pr-10 text-lg"
+            className="min-h-12 appearance-none rounded-full border border-[var(--line)] bg-transparent py-0 pl-4 pr-10 text-lg"
           >
             <option value="all">categories</option>
             {categories.map((c) => (
@@ -131,7 +131,7 @@ export default function Library({ modules }: { modules: Module[] }) {
           <button
             type="button"
             onClick={toggle}
-            className="inline-flex min-h-11 items-center bg-[#111] px-4 text-lg text-white hover:bg-[var(--accent)]"
+            className="inline-flex min-h-11 items-center bg-[var(--foreground)] px-4 text-lg text-[var(--background)] hover:bg-[var(--accent)]"
           >
             done
           </button>
@@ -147,7 +147,7 @@ export default function Library({ modules }: { modules: Module[] }) {
               setQuery("");
               setCategory("all");
             }}
-            className="mt-4 min-h-12 bg-[#111] px-6 text-white"
+            className="mt-4 min-h-12 bg-[var(--foreground)] px-6 text-[var(--background)]"
           >
             clear filters
           </button>
@@ -156,7 +156,7 @@ export default function Library({ modules }: { modules: Module[] }) {
         <div className="overflow-x-auto">
           <table className="w-full min-w-[640px] text-left">
             <thead className="text-sm text-[var(--muted)]">
-              <tr className="border-b border-[#dddddd]">
+              <tr className="border-b border-[var(--line)]">
                 <th className="py-2 font-normal">item</th>
                 <th className="font-normal">available</th>
                 <th className="font-normal">category</th>
@@ -167,7 +167,7 @@ export default function Library({ modules }: { modules: Module[] }) {
             </thead>
             <tbody>
               {shown.map((m) => (
-                <tr key={m.id} className="border-b border-[#eeeeee]">
+                <tr key={m.id} className="border-b border-[var(--line-soft)]">
                   <td className="py-2">
                     <Link href={`/modules/${m.id}`} className="flex items-center gap-3 hover:text-[var(--accent)]">
                       <span className="relative block h-10 w-10 shrink-0 overflow-hidden rounded-[4px] bg-[var(--tile)]">

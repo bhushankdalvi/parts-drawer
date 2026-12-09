@@ -194,6 +194,17 @@ export async function PATCH(request: Request) {
   }
   const rows = await res.json();
   if (!rows[0]) {
+    // Nothing was updated: either the id is wrong or RLS blocked the update.
+    const check = await fetch(`${url}/rest/v1/modules?id=eq.${encodeURIComponent(id)}&select=id`, {
+      headers: { apikey: key, Authorization: `Bearer ${key}` },
+    });
+    const found = await check.json();
+    if (found[0]) {
+      return Response.json(
+        { error: "editing is blocked - is the update policy in place? run supabase/schema.sql" },
+        { status: 403 },
+      );
+    }
     return Response.json({ error: "no module with that id" }, { status: 404 });
   }
   return Response.json(rows[0]);

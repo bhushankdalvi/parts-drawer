@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ThemeToggle from "./ThemeToggle";
 
 // Projects is designed but not built yet, so it is shown as "soon"
 // instead of a link that goes nowhere.
@@ -20,9 +21,10 @@ export default function SiteNav() {
         <Link href="/scan" className="min-h-11 hover:text-[var(--accent)]">
           scan
         </Link>
-        <span className="min-h-11 text-[#767676]">
+        <span className="min-h-11 text-[var(--placeholder)]">
           projects <span className="align-middle text-sm">soon</span>
         </span>
+        <ThemeToggle />
       </nav>
     </header>
   );

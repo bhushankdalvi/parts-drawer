@@ -73,7 +73,7 @@ export default function ModuleImage({
       {divider && mix > 0 && mix < 100 && (
         <div
           aria-hidden="true"
-          className="absolute inset-y-0 w-0.5 bg-white shadow-[0_0_0_1px_rgba(0,0,0,0.45)]"
+          className="absolute inset-y-0 w-0.5 bg-[var(--background)] shadow-[0_0_0_1px_rgba(0,0,0,0.45)]"
           style={{ left: `${mix}%` }}
         />
       )}

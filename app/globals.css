@@ -6,7 +6,22 @@
   --muted: #5f5f5f;
   --tile: #f4f4f4;
   --accent: #c2410c;
+  --line: #dddddd;
+  --line-soft: #eeeeee;
+  --placeholder: #767676;
   color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --background: #111111;
+  --foreground: #f4f4f4;
+  --muted: #a3a3a3;
+  --tile: #1e1e1e;
+  --accent: #ea6a2c;
+  --line: #333333;
+  --line-soft: #262626;
+  --placeholder: #8f8f8f;
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -30,6 +45,6 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid #111111;
+  outline: 2px solid var(--foreground);
   outline-offset: 3px;
 }

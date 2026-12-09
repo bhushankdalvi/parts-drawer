@@ -52,7 +52,7 @@ export default function ModuleEditor({ id, name, category, summary, confidence }
   return (
     <section
       aria-labelledby="check-heading"
-      className="flex max-w-[560px] flex-col gap-4 border-t border-[#dddddd] pt-8"
+      className="flex max-w-[560px] flex-col gap-4 border-t border-[var(--line)] pt-8"
     >
       <div>
         <h2 id="check-heading" className="text-[22px] font-normal">
@@ -72,7 +72,7 @@ export default function ModuleEditor({ id, name, category, summary, confidence }
             id={`check-name-${id}`}
             value={draft.name}
             onChange={(e) => setDraft({ ...draft, name: e.target.value })}
-            className="min-h-11 border border-[#dddddd] bg-white px-3 text-lg"
+            className="min-h-11 border border-[var(--line)] bg-[var(--background)] px-3 text-lg"
           />
         </div>
 
@@ -84,7 +84,7 @@ export default function ModuleEditor({ id, name, category, summary, confidence }
             id={`check-category-${id}`}
             value={draft.category}
             onChange={(e) => setDraft({ ...draft, category: e.target.value })}
-            className="min-h-11 border border-[#dddddd] bg-white px-3 text-lg"
+            className="min-h-11 border border-[var(--line)] bg-[var(--background)] px-3 text-lg"
           >
             {categories.map((c) => (
               <option key={c.id} value={c.id}>
@@ -104,7 +104,7 @@ export default function ModuleEditor({ id, name, category, summary, confidence }
             value={draft.summary}
             onChange={(e) => setDraft({ ...draft, summary: e.target.value })}
             rows={3}
-            className="border border-[#dddddd] bg-white px-3 py-2 text-lg"
+            className="border border-[var(--line)] bg-[var(--background)] px-3 py-2 text-lg"
           />
         </div>
 
@@ -112,7 +112,7 @@ export default function ModuleEditor({ id, name, category, summary, confidence }
           <button
             type="submit"
             disabled={busy}
-            className="min-h-11 cursor-pointer border border-[#111] px-5 py-3 text-lg hover:bg-[#111] hover:text-white disabled:cursor-wait disabled:opacity-50"
+            className="min-h-11 cursor-pointer border border-[var(--foreground)] px-5 py-3 text-lg hover:bg-[var(--foreground)] hover:text-[var(--background)] disabled:cursor-wait disabled:opacity-50"
           >
             {busy ? "saving..." : "save changes"}
           </button>
@@ -120,7 +120,7 @@ export default function ModuleEditor({ id, name, category, summary, confidence }
             type="button"
             disabled={busy}
             onClick={(e) => save(e, "high")}
-            className="min-h-11 cursor-pointer bg-[#111] px-5 py-3 text-lg text-white hover:bg-[var(--accent)] disabled:cursor-wait disabled:opacity-50"
+            className="min-h-11 cursor-pointer bg-[var(--foreground)] px-5 py-3 text-lg text-[var(--background)] hover:bg-[var(--accent)] disabled:cursor-wait disabled:opacity-50"
           >
             looks right
           </button>
@@ -128,7 +128,7 @@ export default function ModuleEditor({ id, name, category, summary, confidence }
 
         {saved && <p className="text-lg">saved.</p>}
         {error && (
-          <p role="alert" className="border border-[#111] p-3 text-base">
+          <p role="alert" className="border border-[var(--foreground)] p-3 text-base">
             {error}
           </p>
         )}

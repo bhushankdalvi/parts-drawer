@@ -40,7 +40,7 @@ export default function ManualAdd() {
   }
 
   return (
-    <details className="max-w-[420px] border-t border-[#dddddd] pt-4">
+    <details className="max-w-[420px] border-t border-[var(--line)] pt-4">
       <summary className="flex min-h-11 cursor-pointer items-center text-lg">
         or add it manually
       </summary>
@@ -55,7 +55,7 @@ export default function ManualAdd() {
             required
             value={draft.name}
             onChange={(e) => setDraft({ ...draft, name: e.target.value })}
-            className="min-h-11 border border-[#dddddd] bg-white px-3 text-lg"
+            className="min-h-11 border border-[var(--line)] bg-[var(--background)] px-3 text-lg"
           />
         </div>
 
@@ -67,7 +67,7 @@ export default function ManualAdd() {
             id="manual-category"
             value={draft.category}
             onChange={(e) => setDraft({ ...draft, category: e.target.value })}
-            className="min-h-11 border border-[#dddddd] bg-white px-3 text-lg"
+            className="min-h-11 border border-[var(--line)] bg-[var(--background)] px-3 text-lg"
           >
             {categories.map((c) => (
               <option key={c.id} value={c.id}>
@@ -89,7 +89,7 @@ export default function ManualAdd() {
               min={0}
               value={draft.qty}
               onChange={(e) => setDraft({ ...draft, qty: e.target.value })}
-              className="min-h-11 w-24 border border-[#dddddd] bg-white px-3 text-lg"
+              className="min-h-11 w-24 border border-[var(--line)] bg-[var(--background)] px-3 text-lg"
             />
           </div>
           <div className="flex min-w-0 flex-1 flex-col gap-1">
@@ -101,7 +101,7 @@ export default function ManualAdd() {
               value={draft.location}
               onChange={(e) => setDraft({ ...draft, location: e.target.value })}
               placeholder="drawer 2, box a..."
-              className="min-h-11 border border-[#dddddd] bg-white px-3 text-lg"
+              className="min-h-11 border border-[var(--line)] bg-[var(--background)] px-3 text-lg"
             />
           </div>
         </div>
@@ -115,20 +115,20 @@ export default function ManualAdd() {
             rows={3}
             value={draft.summary}
             onChange={(e) => setDraft({ ...draft, summary: e.target.value })}
-            className="border border-[#dddddd] bg-white px-3 py-2 text-lg"
+            className="border border-[var(--line)] bg-[var(--background)] px-3 py-2 text-lg"
           />
         </div>
 
         <button
           type="submit"
           disabled={busy}
-          className="min-h-11 w-fit cursor-pointer bg-[#111] px-5 py-3 text-lg text-white hover:bg-[var(--accent)] disabled:cursor-wait disabled:opacity-50"
+          className="min-h-11 w-fit cursor-pointer bg-[var(--foreground)] px-5 py-3 text-lg text-[var(--background)] hover:bg-[var(--accent)] disabled:cursor-wait disabled:opacity-50"
         >
           {busy ? "saving..." : "add to library"}
         </button>
 
         {error && (
-          <p role="alert" className="border border-[#111] p-3 text-base">
+          <p role="alert" className="border border-[var(--foreground)] p-3 text-base">
             {error}
           </p>
         )}

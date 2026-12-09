@@ -126,7 +126,7 @@ export default function ScanUpload() {
         />
         <label
           htmlFor="photo"
-          className="inline-flex min-h-11 cursor-pointer items-center bg-[#111] px-5 py-3 text-lg text-white hover:bg-[var(--accent)] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-[3px] peer-focus-visible:outline-[#111]"
+          className="inline-flex min-h-11 cursor-pointer items-center bg-[var(--foreground)] px-5 py-3 text-lg text-[var(--background)] hover:bg-[var(--accent)] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-[3px] peer-focus-visible:outline-[var(--foreground)]"
         >
           {preview ? "choose another photo" : "choose a photo"}
         </label>
@@ -137,7 +137,7 @@ export default function ScanUpload() {
           <img
             src={preview}
             alt={file ? `the photo you picked: ${file.name}` : "the photo you picked"}
-            className="w-full border border-[#dddddd]"
+            className="w-full border border-[var(--line)]"
           />
           <figcaption className="text-base text-[var(--muted)]">{file?.name}</figcaption>
         </figure>
@@ -152,7 +152,7 @@ export default function ScanUpload() {
           type="button"
           onClick={identify}
           disabled={busy}
-          className="min-h-11 w-fit cursor-pointer border border-[#111] px-5 py-3 text-lg hover:bg-[#111] hover:text-white disabled:cursor-wait disabled:opacity-50"
+          className="min-h-11 w-fit cursor-pointer border border-[var(--foreground)] px-5 py-3 text-lg hover:bg-[var(--foreground)] hover:text-[var(--background)] disabled:cursor-wait disabled:opacity-50"
         >
           {busy ? "looking at it..." : "identify this module"}
         </button>
@@ -161,7 +161,7 @@ export default function ScanUpload() {
       {guess && draft && (
         <form
           onSubmit={keep}
-          className="flex max-w-[420px] flex-col gap-3 border border-[#dddddd] bg-[var(--tile)] p-4"
+          className="flex max-w-[420px] flex-col gap-3 border border-[var(--line)] bg-[var(--tile)] p-4"
         >
           <p className="text-base text-[var(--muted)]">
             ai guess · confidence: {guess.confidence} - please check it.
@@ -175,7 +175,7 @@ export default function ScanUpload() {
               id="guess-name"
               value={draft.name}
               onChange={(e) => setDraft({ ...draft, name: e.target.value })}
-              className="min-h-11 border border-[#dddddd] bg-white px-3 text-lg"
+              className="min-h-11 border border-[var(--line)] bg-[var(--background)] px-3 text-lg"
             />
           </div>
 
@@ -187,7 +187,7 @@ export default function ScanUpload() {
               id="guess-category"
               value={draft.category}
               onChange={(e) => setDraft({ ...draft, category: e.target.value })}
-              className="min-h-11 border border-[#dddddd] bg-white px-3 text-lg"
+              className="min-h-11 border border-[var(--line)] bg-[var(--background)] px-3 text-lg"
             >
               {categories.map((c) => (
                 <option key={c.id} value={c.id}>
@@ -204,7 +204,7 @@ export default function ScanUpload() {
 
           <button
             type="submit"
-            className="min-h-11 w-fit cursor-pointer border border-[#111] px-5 py-3 text-lg hover:bg-[#111] hover:text-white"
+            className="min-h-11 w-fit cursor-pointer border border-[var(--foreground)] px-5 py-3 text-lg hover:bg-[var(--foreground)] hover:text-[var(--background)]"
           >
             keep this
           </button>
@@ -212,7 +212,7 @@ export default function ScanUpload() {
       )}
 
       {kept && (
-        <div className="flex max-w-[420px] flex-col gap-2 border border-[#111] p-4">
+        <div className="flex max-w-[420px] flex-col gap-2 border border-[var(--foreground)] p-4">
           <p className="text-xl">{kept.name}</p>
           <p className="text-base text-[var(--muted)]">{keptCategory}</p>
           {savedId ? (
@@ -222,7 +222,7 @@ export default function ScanUpload() {
               type="button"
               onClick={save}
               disabled={saving}
-              className="min-h-11 w-fit cursor-pointer bg-[#111] px-5 py-3 text-lg text-white hover:bg-[var(--accent)] disabled:cursor-wait disabled:opacity-50"
+              className="min-h-11 w-fit cursor-pointer bg-[var(--foreground)] px-5 py-3 text-lg text-[var(--background)] hover:bg-[var(--accent)] disabled:cursor-wait disabled:opacity-50"
             >
               {saving ? "saving..." : "save to library"}
             </button>
@@ -231,7 +231,7 @@ export default function ScanUpload() {
       )}
 
       {error && (
-        <p role="alert" className="max-w-[420px] border border-[#111] p-4 text-base">
+        <p role="alert" className="max-w-[420px] border border-[var(--foreground)] p-4 text-base">
           {error}
         </p>
       )}

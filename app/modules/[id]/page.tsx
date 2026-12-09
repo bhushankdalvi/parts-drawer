@@ -52,7 +52,7 @@ async function ModuleDetail({ params }: Props) {
           <p
             className={
               "w-fit px-3 py-1 text-base " +
-              (m.confidence === "high" ? "bg-[var(--tile)]" : "bg-[#111] text-white")
+              (m.confidence === "high" ? "bg-[var(--tile)]" : "bg-[var(--foreground)] text-[var(--background)]")
             }
           >
             {m.confidence === "high"
@@ -63,7 +63,7 @@ async function ModuleDetail({ params }: Props) {
           <p className="text-xl leading-relaxed">{m.summary}</p>
 
           {m.facts.length > 0 && (
-            <section className="border-t border-[#dddddd] pt-6">
+            <section className="border-t border-[var(--line)] pt-6">
               <h2 className="text-[22px] font-normal">good to know</h2>
               <ul className="mt-3 flex flex-col gap-2 text-lg leading-relaxed">
                 {m.facts.map((f) => (
@@ -77,7 +77,7 @@ async function ModuleDetail({ params }: Props) {
           )}
 
           {m.seenOn && (
-            <section className="border-t border-[#dddddd] pt-6">
+            <section className="border-t border-[var(--line)] pt-6">
               <h2 className="text-[22px] font-normal">how it was identified</h2>
               <p className="mt-2 text-lg leading-relaxed text-[var(--muted)]">{m.seenOn}</p>
             </section>

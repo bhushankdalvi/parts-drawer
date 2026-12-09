@@ -27,7 +27,7 @@ async function Catalogue() {
               <div className="relative aspect-square overflow-hidden bg-[var(--tile)]">
                 <ModuleImage id={m.id} src={m.imageUrl} alt={m.name} mix={0} />
                 {m.confidence === "check" && (
-                  <span className="absolute left-3 top-3 bg-[#111] px-2 py-1 text-sm text-white">
+                  <span className="absolute left-3 top-3 bg-[var(--foreground)] px-2 py-1 text-sm text-[var(--background)]">
                     check me
                   </span>
                 )}
