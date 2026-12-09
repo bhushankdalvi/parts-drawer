@@ -39,6 +39,13 @@ export async function POST(request: Request) {
   const id = `${slugify(name)}-${Math.random().toString(36).slice(2, 6)}`;
   let imageUrl: string | null = null;
 
+  if (photo instanceof File && !["image/jpeg", "image/png", "image/webp"].includes(photo.type)) {
+    return Response.json(
+      { error: "only JPEG, PNG or WEBP photos can be saved (HEIC is not supported)" },
+      { status: 400 },
+    );
+  }
+
   if (photo instanceof File && photo.type.startsWith("image/")) {
     const upload = await fetch(`${url}/storage/v1/object/modules/${id}.jpg`, {
       method: "POST",

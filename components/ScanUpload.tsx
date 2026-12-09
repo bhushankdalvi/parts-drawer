@@ -30,6 +30,13 @@ export default function ScanUpload() {
     const picked = event.target.files?.[0];
     if (!picked) return;
 
+    // HEIC (the iPhone default) cannot be shown in this browser. Ask for JPEG.
+    if (!["image/jpeg", "image/png", "image/webp"].includes(picked.type)) {
+      setError("this photo format cannot be shown here - export it as JPEG first (Finder: right-click → Convert Image)");
+      event.target.value = "";
+      return;
+    }
+
     // A picked file only lives in the browser, so we make a temporary
     // local URL for <img>. Free the old one so memory is not wasted.
     if (preview) URL.revokeObjectURL(preview);
@@ -113,7 +120,7 @@ export default function ScanUpload() {
         <input
           id="photo"
           type="file"
-          accept="image/*"
+          accept="image/jpeg,image/png,image/webp"
           onChange={handleChange}
           className="peer sr-only"
         />
