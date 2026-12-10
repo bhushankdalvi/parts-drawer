@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { categories, categoryLabel, type Category, type Module } from "@/data/modules";
+import { logout } from "@/app/login/actions";
 import { useEditMode } from "./EditMode";
 import EditToggle from "./EditToggle";
 import ModuleImage from "./ModuleImage";
@@ -22,7 +23,13 @@ function Tag({ children, dark = false }: { children: React.ReactNode; dark?: boo
   );
 }
 
-export default function Library({ modules }: { modules: Module[] }) {
+export default function Library({
+  modules,
+  canEdit = false,
+}: {
+  modules: Module[];
+  canEdit?: boolean;
+}) {
   const { edit, toggle } = useEditMode();
   const [category, setCategory] = useState<Category | "all">("all");
   const [query, setQuery] = useState("");
@@ -51,10 +58,29 @@ export default function Library({ modules }: { modules: Module[] }) {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h1 className="text-[40px] font-light leading-tight sm:text-[48px]">my drawer</h1>
         <div className="flex items-center gap-3">
-          <EditToggle />
+          {canEdit ? (
+            <div className="flex items-center gap-2">
+              <EditToggle />
+              <form action={logout}>
+                <button
+                  type="submit"
+                  className="inline-flex min-h-11 items-center px-2 text-lg text-[var(--muted)] hover:text-[var(--accent)]"
+                >
+                  log out
+                </button>
+              </form>
+            </div>
+          ) : (
+            <Link
+              href="/login"
+              className="inline-flex min-h-11 items-center px-2 text-lg text-[var(--muted)] hover:text-[var(--accent)]"
+            >
+              log in
+            </Link>
+          )}
           <Link
             href="/scan"
-            className="inline-flex min-h-11 items-center rounded-full bg-[var(--foreground)] px-5 text-lg text-[var(--background)] hover:bg-[var(--accent)]"
+            className="inline-flex min-h-11 items-center rounded-full bg-[var(--foreground)] px-5 text-lg text-[var(--background)] hover:bg-[var(--accent)] hover:text-white"
           >
             + add item
           </Link>
@@ -127,11 +153,11 @@ export default function Library({ modules }: { modules: Module[] }) {
 
       {edit && (
         <div className="flex flex-wrap items-center justify-between gap-4 bg-[var(--tile)] px-4 py-3">
-          <p className="text-lg">editing - remove a module under its card</p>
+          <p className="text-lg">editing - use remove on a row to delete it</p>
           <button
             type="button"
             onClick={toggle}
-            className="inline-flex min-h-11 items-center bg-[var(--foreground)] px-4 text-lg text-[var(--background)] hover:bg-[var(--accent)]"
+            className="inline-flex min-h-11 items-center bg-[var(--foreground)] px-4 text-lg text-[var(--background)] hover:bg-[var(--accent)] hover:text-white"
           >
             done
           </button>

@@ -4,6 +4,10 @@
 // Run from the project folder:
 //   set -a; . ./.env.local; set +a
 //   node tools/seed.mts
+//
+// Note: after login was added, writes need an authenticated session. The
+// anon key alone is no longer enough - run the inserts in the Supabase SQL
+// editor instead, or paste a logged-in access token as SUPABASE_ANON_KEY.
 import { modules } from "../data/modules.ts";
 
 const url = process.env.SUPABASE_URL;

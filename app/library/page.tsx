@@ -1,6 +1,8 @@
 import { Suspense } from "react";
+import { connection } from "next/server";
 import Library from "@/components/Library";
 import { getModules } from "@/lib/modules";
+import { createClient } from "@/lib/supabase/server";
 
 // The library is where you manage the drawer: filters, editing, adding.
 // The module list comes from the database on every request, so that part
@@ -14,6 +16,10 @@ export default function LibraryPage() {
 }
 
 async function Modules() {
+  // who is logged in can only be known once the request arrives
+  await connection();
+  const supabase = await createClient();
+  const { data } = await supabase.auth.getClaims();
   const modules = await getModules();
-  return <Library modules={modules} />;
+  return <Library modules={modules} canEdit={Boolean(data?.claims)} />;
 }

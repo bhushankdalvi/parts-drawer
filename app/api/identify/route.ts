@@ -4,6 +4,7 @@
 // only this route holds the API key (GEMINI_API_KEY from .env.local).
 // That is how the key stays private.
 import { categories } from "@/data/modules";
+import { createClient } from "@/lib/supabase/server";
 
 // The model to ask. If your key says this model is not available,
 // try "gemini-3.6-flash" or "gemini-4-hydrogen" here.
@@ -40,6 +41,13 @@ function lastText(reply: GeminiReply): string {
 }
 
 export async function POST(request: Request) {
+  // the ai call spends the owner's quota, so visitors can't use it
+  const supabase = await createClient();
+  const { data: auth } = await supabase.auth.getClaims();
+  if (!auth?.claims) {
+    return Response.json({ error: "log in first" }, { status: 401 });
+  }
+
   const form = await request.formData();
   const photo = form.get("photo");
 

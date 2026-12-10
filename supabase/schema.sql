@@ -28,9 +28,10 @@ drop policy if exists "add modules" on modules;
 drop policy if exists "remove modules" on modules;
 drop policy if exists "edit modules" on modules;
 create policy "read modules" on modules for select using (true);
-create policy "add modules" on modules for insert with check (true);
-create policy "remove modules" on modules for delete using (true);
-create policy "edit modules" on modules for update using (true) with check (true);
+-- changing the library needs a logged-in user
+create policy "add modules" on modules for insert to authenticated with check (true);
+create policy "remove modules" on modules for delete to authenticated using (true);
+create policy "edit modules" on modules for update to authenticated using (true) with check (true);
 
 -- A saved scan photo lives in Supabase storage; null means the file in public/modules/.
 alter table modules add column if not exists image_url text;
@@ -44,5 +45,5 @@ drop policy if exists "read module photos" on storage.objects;
 drop policy if exists "upload module photos" on storage.objects;
 drop policy if exists "remove module photos" on storage.objects;
 create policy "read module photos" on storage.objects for select using (bucket_id = 'modules');
-create policy "upload module photos" on storage.objects for insert with check (bucket_id = 'modules');
-create policy "remove module photos" on storage.objects for delete using (bucket_id = 'modules');
+create policy "upload module photos" on storage.objects for insert to authenticated with check (bucket_id = 'modules');
+create policy "remove module photos" on storage.objects for delete to authenticated using (bucket_id = 'modules');
