@@ -45,7 +45,7 @@ Placeholders the owner must fill in: every module has `qty: 1` and `location: nu
 - Next.js 16 (App Router) with TypeScript and Tailwind CSS v4. No ESLint (it was left out on purpose).
 - Database: Supabase (hosted Postgres) for the module library. Photos still live in `public/modules/`.
 - AI identification uses Gemini (vision) from the server route `/api/identify`, so the API key never reaches the browser.
-- Hosting plan: Vercel.
+- Hosting plan: Vercel. Live at https://parts-drawer-rho.vercel.app (pushes to `main` deploy automatically).
 
 ## Commands
 
