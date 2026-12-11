@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import ModuleImage from "@/components/ModuleImage";
 import ModuleEditor from "@/components/ModuleEditor";
+import { guides } from "@/data/guides";
 import { categoryLabel } from "@/data/modules";
 import { getModule } from "@/lib/modules";
 
@@ -27,6 +28,9 @@ async function ModuleDetail({ params }: Props) {
   const { id } = await params;
   const m = await getModule(id);
   if (!m) notFound();
+
+  // Guides that use this module - the "what can I build with it" link.
+  const ideas = guides.filter((g) => g.parts.some((p) => p.moduleId === m.id));
 
   return (
     <div className="flex flex-col gap-8">
@@ -84,6 +88,21 @@ async function ModuleDetail({ params }: Props) {
           )}
         </article>
       </div>
+
+      {ideas.length > 0 && (
+        <section className="flex flex-col gap-3 border-t border-[var(--line)] pt-6">
+          <h2 className="text-[22px] font-normal">ideas with this part</h2>
+          <ul className="flex flex-col gap-2 text-lg">
+            {ideas.map((g) => (
+              <li key={g.id}>
+                <Link href={`/projects/${g.id}`} className="hover:text-[var(--accent)]">
+                  {g.title} →
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {m.confidence !== "high" && (
         <ModuleEditor

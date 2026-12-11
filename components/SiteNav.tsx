@@ -21,9 +21,9 @@ export default function SiteNav() {
         <Link href="/scan" className="min-h-11 hover:text-[var(--accent)]">
           scan
         </Link>
-        <span className="min-h-11 text-[var(--placeholder)]">
-          projects <span className="align-middle text-sm">soon</span>
-        </span>
+        <Link href="/projects" className="min-h-11 hover:text-[var(--accent)]">
+          projects
+        </Link>
         <ThemeToggle />
       </nav>
     </header>
