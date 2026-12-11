@@ -33,6 +33,7 @@ Done:
 - Scan page: camera tips, pick a photo, AI identification (Gemini vision in `/api/identify`), guess shown with confidence and summary. Needs `GEMINI_API_KEY` in `.env.local` (free key from Google AI Studio).
 - The library reads from Supabase (hosted Postgres): the `modules` table with RLS, saved scans insert into it, and the 9 original modules were seeded from `data/modules.ts` with `tools/seed.mts`.
 - Scanned photos are stored in the Supabase `modules` storage bucket; saved rows carry `image_url` and the library shows them.
+- Owner login with Supabase Auth (email + password) at `/login`. Reading is public; adding, editing and removing require the owner. `proxy.ts` keeps the session fresh, and RLS policies enforce the same rule in the database.
 
 Not built yet (nav shows these as "soon"):
 - Scan: confirm or correct the AI guess, then save it to the library.
@@ -64,6 +65,9 @@ Always run `npm run build` after changes and fix any errors before calling a tas
 |---|---|
 | `data/modules.ts` | Module types, categories, and the starting data (seeded into the database) |
 | `lib/modules.ts` | Server-side database reads: `getModules`, `getModule` |
+| `lib/supabase/server.ts` | Supabase client that knows who is logged in (from cookies) |
+| `proxy.ts` | Refreshes the login session on every request (Next 16's middleware) |
+| `app/login/` | Login page and its server actions (login, logout) |
 | `supabase/schema.sql` | The table, its columns and RLS policies - safe to re-run any time |
 | `tools/seed.mts` | Pushes `data/modules.ts` into the table (run with `node tools/seed.mts`) |
 | `app/page.tsx` | Home page, renders `components/Library.tsx` |
