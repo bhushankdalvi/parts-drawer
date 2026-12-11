@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import AskStep from "@/components/AskStep";
 import { getGuide, type GuidePart } from "@/data/guides";
 import { getModules } from "@/lib/modules";
 
@@ -58,6 +59,7 @@ async function GuideDetail({ params }: Props) {
                 {String(i + 1).padStart(2, "0")} · {s.title}
               </p>
               <p className="mt-2 text-lg leading-relaxed">{s.body}</p>
+              <AskStep guideId={g.id} stepIndex={i} />
             </li>
           ))}
         </ol>
