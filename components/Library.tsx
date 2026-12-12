@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { categories, categoryLabel, type Category, type Module } from "@/data/modules";
-import { logout } from "@/app/login/actions";
 import { useEditMode } from "./EditMode";
 import EditToggle from "./EditToggle";
 import ModuleImage from "./ModuleImage";
@@ -66,26 +65,7 @@ export default function Library({
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h1 className="text-[40px] font-light leading-tight sm:text-[48px]">my drawer</h1>
         <div className="flex items-center gap-3">
-          {canEdit ? (
-            <div className="flex items-center gap-2">
-              <EditToggle />
-              <form action={logout}>
-                <button
-                  type="submit"
-                  className="inline-flex min-h-11 items-center px-2 text-lg text-[var(--muted)] hover:text-[var(--accent)]"
-                >
-                  log out
-                </button>
-              </form>
-            </div>
-          ) : (
-            <Link
-              href="/login"
-              className="inline-flex min-h-11 items-center px-2 text-lg text-[var(--muted)] hover:text-[var(--accent)]"
-            >
-              log in
-            </Link>
-          )}
+          {canEdit && <EditToggle />}
           <Link
             href="/scan"
             className="inline-flex min-h-11 items-center rounded-full bg-[var(--foreground)] px-5 text-lg text-[var(--background)] hover:bg-[var(--accent)] hover:text-white"

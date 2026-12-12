@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { Suspense } from "react";
+import AuthLink from "./AuthLink";
 import ThemeToggle from "./ThemeToggle";
 
 // Projects is designed but not built yet, so it is shown as "soon"
@@ -25,6 +27,9 @@ export default function SiteNav() {
           projects
         </Link>
         <ThemeToggle />
+        <Suspense fallback={<span aria-hidden="true" className="min-h-11 w-16" />}>
+          <AuthLink />
+        </Suspense>
       </nav>
     </header>
   );
