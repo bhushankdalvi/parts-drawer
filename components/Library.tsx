@@ -30,15 +30,23 @@ export default function Library({
   modules: Module[];
   canEdit?: boolean;
 }) {
-  const { edit, toggle } = useEditMode();
+  const { edit } = useEditMode();
   const [category, setCategory] = useState<Category | "all">("all");
+  const [location, setLocation] = useState<string>("all");
   const [query, setQuery] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
+
+  // every location in use becomes a filter option - like tags in apple notes
+  const locations = useMemo(
+    () => [...new Set(modules.map((m) => m.location).filter((l): l is string => Boolean(l)))],
+    [modules],
+  );
 
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase();
     return modules.filter((m) => {
       if (category !== "all" && m.category !== category) return false;
+      if (location !== "all" && m.location !== location) return false;
       if (!q) return true;
       return (
         m.name.toLowerCase().includes(q) ||
@@ -46,7 +54,7 @@ export default function Library({
         m.summary.toLowerCase().includes(q)
       );
     });
-  }, [modules, category, query]);
+  }, [modules, category, location, query]);
 
   function toggleSearch() {
     if (searchOpen) setQuery("");
@@ -144,25 +152,36 @@ export default function Library({
           </svg>
         </label>
 
+        {locations.length > 0 && (
+          <label className="relative">
+            <span className="sr-only">Filter by location</span>
+            <select
+              value={location}
+              onChange={(e) => setLocation(e.target.value)}
+              className="min-h-12 appearance-none rounded-full border border-[var(--line)] bg-transparent py-0 pl-4 pr-10 text-lg"
+            >
+              <option value="all">locations</option>
+              {locations.map((l) => (
+                <option key={l} value={l}>
+                  {l}
+                </option>
+              ))}
+            </select>
+            <svg
+              className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2"
+              width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"
+            >
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </label>
+        )}
+
         <p className="text-[var(--muted)]" aria-live="polite">
           {shown.length === modules.length
             ? `${shown.length} modules`
             : `${shown.length} of ${modules.length} modules`}
         </p>
       </div>
-
-      {edit && (
-        <div className="flex flex-wrap items-center justify-between gap-4 bg-[var(--tile)] px-4 py-3">
-          <p className="text-lg">editing - use remove on a row to delete it</p>
-          <button
-            type="button"
-            onClick={toggle}
-            className="inline-flex min-h-11 items-center bg-[var(--foreground)] px-4 text-lg text-[var(--background)] hover:bg-[var(--accent)] hover:text-white"
-          >
-            done
-          </button>
-        </div>
-      )}
 
       {shown.length === 0 ? (
         <div className="bg-[var(--tile)] p-10 text-center">
@@ -172,6 +191,7 @@ export default function Library({
             onClick={() => {
               setQuery("");
               setCategory("all");
+              setLocation("all");
             }}
             className="mt-4 min-h-12 bg-[var(--foreground)] px-6 text-[var(--background)]"
           >

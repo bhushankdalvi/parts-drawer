@@ -6,7 +6,7 @@ import ModuleImage from "@/components/ModuleImage";
 import ModuleEditor from "@/components/ModuleEditor";
 import { guides } from "@/data/guides";
 import { categoryLabel } from "@/data/modules";
-import { getModule } from "@/lib/modules";
+import { getModule, getModules } from "@/lib/modules";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -31,6 +31,12 @@ async function ModuleDetail({ params }: Props) {
 
   // Guides that use this module - the "what can I build with it" link.
   const ideas = guides.filter((g) => g.parts.some((p) => p.moduleId === m.id));
+
+  // locations already in use, offered as suggestions in the editor
+  const all = await getModules();
+  const locations = [
+    ...new Set(all.map((x) => x.location).filter((l): l is string => Boolean(l))),
+  ];
 
   return (
     <div className="flex flex-col gap-8">
@@ -104,15 +110,15 @@ async function ModuleDetail({ params }: Props) {
         </section>
       )}
 
-      {m.confidence !== "high" && (
-        <ModuleEditor
-          id={m.id}
-          name={m.name}
-          category={m.category}
-          summary={m.summary}
-          confidence={m.confidence}
-        />
-      )}
+      <ModuleEditor
+        id={m.id}
+        name={m.name}
+        category={m.category}
+        summary={m.summary}
+        confidence={m.confidence}
+        location={m.location}
+        locations={locations}
+      />
     </div>
   );
 }

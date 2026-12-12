@@ -145,6 +145,7 @@ export async function PATCH(request: Request) {
     patch.category = body.category;
   }
   if (typeof body?.summary === "string") patch.summary = body.summary;
+  if (typeof body?.location === "string") patch.location = body.location.trim() || null;
   if (body?.confidence === "high" || body?.confidence === "check") {
     patch.confidence = body.confidence;
   }

@@ -10,13 +10,28 @@ type Props = {
   category: string;
   summary: string;
   confidence: string;
+  location: string | null;
+  locations: string[]; // locations already in use, offered as suggestions
 };
 
 // Shown at the bottom of a module page when the guess was not high confidence.
 // The owner can fix the fields, or just say it looks right.
-export default function ModuleEditor({ id, name, category, summary, confidence }: Props) {
+export default function ModuleEditor({
+  id,
+  name,
+  category,
+  summary,
+  confidence,
+  location,
+  locations,
+}: Props) {
   const router = useRouter();
-  const [draft, setDraft] = useState({ name, category, summary });
+  const [draft, setDraft] = useState({
+    name,
+    category,
+    summary,
+    location: location ?? "",
+  });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
@@ -56,10 +71,12 @@ export default function ModuleEditor({ id, name, category, summary, confidence }
     >
       <div>
         <h2 id="check-heading" className="text-[22px] font-normal">
-          please check this one
+          {confidence === "high" ? "edit this module" : "please check this one"}
         </h2>
         <p className="mt-1 text-lg text-[var(--muted)]">
-          this was a best guess from the photo. fix anything that is wrong.
+          {confidence === "high"
+            ? "change anything that is wrong - location, category, text."
+            : "this was a best guess from the photo. fix anything that is wrong."}
         </p>
       </div>
 
@@ -96,6 +113,25 @@ export default function ModuleEditor({ id, name, category, summary, confidence }
         </div>
 
         <div className="flex flex-col gap-1">
+          <label htmlFor={`check-location-${id}`} className="text-base">
+            location
+          </label>
+          <input
+            id={`check-location-${id}`}
+            list={`locations-${id}`}
+            value={draft.location}
+            onChange={(e) => setDraft({ ...draft, location: e.target.value })}
+            placeholder="drawer 2, box a..."
+            className="min-h-11 border border-[var(--line)] bg-[var(--background)] px-3 text-lg"
+          />
+          <datalist id={`locations-${id}`}>
+            {locations.map((l) => (
+              <option key={l} value={l} />
+            ))}
+          </datalist>
+        </div>
+
+        <div className="flex flex-col gap-1">
           <label htmlFor={`check-summary-${id}`} className="text-base">
             summary
           </label>
@@ -116,14 +152,16 @@ export default function ModuleEditor({ id, name, category, summary, confidence }
           >
             {busy ? "saving..." : "save changes"}
           </button>
-          <button
-            type="button"
-            disabled={busy}
-            onClick={(e) => save(e, "high")}
-            className="min-h-11 cursor-pointer bg-[var(--foreground)] px-5 py-3 text-lg text-[var(--background)] hover:bg-[var(--accent)] disabled:cursor-wait disabled:opacity-50"
-          >
-            looks right
-          </button>
+          {confidence !== "high" && (
+            <button
+              type="button"
+              disabled={busy}
+              onClick={(e) => save(e, "high")}
+              className="min-h-11 cursor-pointer bg-[var(--foreground)] px-5 py-3 text-lg text-[var(--background)] hover:bg-[var(--accent)] disabled:cursor-wait disabled:opacity-50"
+            >
+              looks right
+            </button>
+          )}
         </div>
 
         {saved && <p className="text-lg">saved.</p>}
