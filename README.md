@@ -1,42 +1,27 @@
 # Parts Drawer
 
-A library of the electronics modules I own. Each card slides between a real photo and a pixel-art version.
+A personal library of the electronics modules I own, plus tools to scan a module
+and get build ideas. Each card slides between a real photo and a pixel-art version.
 
-Built with Next.js, TypeScript and Tailwind CSS.
+Live app: https://parts-drawer-rho.vercel.app
 
-## Run it
+Built with Next.js 16 (App Router), TypeScript, Tailwind CSS v4, Supabase and
+Gemini vision. Built with AI assistance.
 
-You need Node.js (the LTS version) from https://nodejs.org.
+## What it does
+
+- Browse modules by topic, search, and switch every card between photo and pixel art.
+- Detail page with a drag slider between photo and pixel versions, and module facts.
+- Scan page: upload a photo, Gemini identifies the module, you confirm or correct it.
+- Saved scans go into Supabase (Postgres) with photos in Supabase storage.
+- Project guides in a catalogue-style layout, with a small AI "ask about this step" helper.
+- Owner-only login; writes are protected by Row Level Security.
+
+## Run locally
+
+Node.js LTS required.
 
 ```bash
 npm install
-npm run dev
-```
-
-Then open http://localhost:3000.
-
-To check a production build: `npm run build` then `npm start`.
-
-## Where things are
-
-| What | Where |
-|---|---|
-| The list of modules (names, quantity, location, descriptions) | `data/modules.ts` |
-| Module images | `public/modules/` |
-| Home page (the library) | `app/page.tsx` and `components/Library.tsx` |
-| Module detail page | `app/modules/[id]/page.tsx` |
-| The photo/pixel wipe | `components/ModuleImage.tsx` |
-| The sliding switch | `components/StyleSwitch.tsx` |
-| Colors, fonts and base styles | `app/globals.css` |
-
-## Make it yours
-
-- **Quantity and location are placeholders.** Every module says `qty: 1` and `location: null`. Set them in `data/modules.ts`.
-- **Items marked "check me"** are best guesses from the photos. Confirm them, then set `confidence: "high"`.
-- **Add a module:** run `python tools/make_sprites.py photo.jpg my-id` (needs `pip install pillow`), then add an entry with the same id to `data/modules.ts`.
-
-## What is not built yet
-
-- The scan page (photo upload and identification)
-- Project guides and the AI help box
-- A database. Modules live in `data/modules.ts` for now.
+npm run dev      # http://localhost:3000
+npm run build    # production build + type check
